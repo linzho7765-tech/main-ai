@@ -26,13 +26,16 @@
   /* 侧栏 */
   .side{background:#fff;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:14px}
   .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
-  .brand .mk{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#000;display:block}
+  .brand .mk{width:34px;height:34px;border-radius:9px;overflow:hidden;background:#0a0a0a;display:block;flex:0 0 auto}
+  .brand .mk img{width:152%;height:152%;margin:-26% 0 0 -26%;object-fit:cover;display:block}
   .brand b{font-size:13.5px}
   .brand span{display:block;font-size:10.5px;color:var(--sub2);margin-top:1px}
   .nav{display:flex;flex-direction:column;gap:3px}
   .nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink2);cursor:pointer}
   .nav a:hover{background:var(--black-soft)}
   .nav a.on{background:var(--black);color:#fff;font-weight:600}
+  .nav a.sub{padding-left:30px;font-size:12.5px;color:var(--sub2)}
+  .nav a.sub i{width:10px;font-size:11px}
   .nav i{font-style:normal;width:16px;text-align:center;font-size:12px;opacity:.8}
   .side .sp{flex:1}
   .ver{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--sub);padding:0 6px}
@@ -100,12 +103,25 @@
   .cap .cf .use{margin-left:auto;font-size:11px;border:1px solid var(--line2);background:#fff;border-radius:7px;padding:3px 10px;cursor:pointer}
   .cap .cf .use:hover{background:#f5f5f6}
   /* 右上角常驻公告按钮 */
-  #fabNotice{position:fixed;top:14px;right:18px;z-index:60;display:flex;align-items:center;gap:7px;
+  #langBtn{position:fixed;left:16px;bottom:52px;z-index:60;background:#fff;color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:8px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;width:180px;text-align:center;box-shadow:0 6px 18px rgba(16,18,24,.10)}
+  #langBtn:hover{background:#f5f5f6;border-color:var(--black-line)}
+  #fabNotice{position:fixed;left:16px;bottom:12px;z-index:60;display:flex;align-items:center;justify-content:center;gap:7px;width:180px;
     background:var(--black);color:#fff;border:1px solid var(--black);border-radius:999px;
     padding:7px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
     box-shadow:0 8px 22px rgba(10,10,10,.22)}
   #fabNotice:hover{background:#000}
   .fabDot{width:6px;height:6px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 3px rgba(255,90,90,.22)}
+  /* 主 AI 调度流程图 */
+  .flow{display:flex;align-items:stretch;gap:0;margin:6px 0 2px;overflow-x:auto;padding-bottom:4px}
+  .fnode{flex:1 1 0;min-width:132px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px}
+  .fnode .fn{font-size:10.5px;color:var(--sub2);letter-spacing:.06em}
+  .fnode .ft{font-size:13px;font-weight:600;margin-top:3px;color:var(--ink)}
+  .fnode .fd{font-size:11px;color:var(--sub2);margin-top:4px;line-height:1.6}
+  .farrow{flex:0 0 34px;display:grid;place-items:center;color:var(--sub2);font-size:15px}
+  .fnode.hot{background:var(--black);border-color:var(--black)}
+  .fnode.hot .fn{color:rgba(255,255,255,.6)}
+  .fnode.hot .ft{color:#fff}
+  .fnode.hot .fd{color:rgba(255,255,255,.72)}
   /* 公告条 */
   .notice{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
     border-left:3px solid var(--black);border-radius:12px;padding:12px 16px;margin-bottom:14px}
@@ -115,9 +131,11 @@
   .notice .nd{color:var(--sub2)}
   .notice .nact{margin-left:auto;display:flex;gap:8px}
   /* 公告弹窗 */
-  .mask{position:fixed;inset:0;background:rgba(16,18,24,.42);display:none;place-items:center;z-index:50;backdrop-filter:blur(2px)}
-  .mask.on{display:grid}
-  .modal{width:min(620px,92vw);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(16,18,24,.28);
+  body.lang-en .zh{display:none !important}
+  body:not(.lang-en) .en{display:none !important}
+  .mask{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(16,18,24,.44);display:none;align-items:center;justify-content:center;z-index:9999;backdrop-filter:blur(2px)}
+  .mask.on{display:flex}
+  .modal{width:min(620px,88vw);max-height:80vh;background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(16,18,24,.28);
     padding:24px 26px;max-height:82vh;overflow:auto}
   .modal h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
   .modal .mdate{font-size:11.5px;color:var(--sub2);margin-top:3px}
@@ -147,41 +165,34 @@
 </style>
 </head>
 <body>
+  <button id="langBtn" title="Language">中 / EN</button>
   <button id="fabNotice" title="公告">
-    <span class="fabDot"></span>公告
+    <span class="fabDot"></span><span id="fabText">公告</span>
   </button>
 
 
 <div class="side">
-  <div class="brand"><img class="mk" src="/icon-unm.png" alt="未解之谜"><div><b>未解之谜</b><span>UNSOLVED · v0.1 本机运行</span></div></div>
+  <div class="brand"><span class="mk"><img src="/icon-unm.png" alt="未解之谜"></span><div><b>未解之谜</b><span>UNSOLVED · 未来科幻公司 · v0.1</span></div></div>
   <div class="nav" id="nav">
     <a class="on" data-v="home"><i>⌂</i>主页</a>
-    <a data-v="caps"><i>◇</i>能力市场</a>
-    <a data-v="connector"><i>⚯</i>连接器</a>
+    <a data-v="world"><i>◈</i>主 AI · 调度架构</a>
+    <a data-v="worldhub"><i>◈</i>世界 AI · 汇总</a>
+    <a class="sub" data-v="caps"><i>·</i>能力市场</a>
+    <a class="sub" data-v="data"><i>·</i>数据广场</a>
     <a data-v="onekey"><i>⚿</i>One key</a>
-    <a data-v="matrix"><i>⊞</i>算力矩阵</a>
+    <a data-v="matrix"><i>⊞</i>算法矩阵</a>
   </div>
   <div class="sp"></div>
   <div class="ver"><i></i>内核在线 · 本机</div>
 </div>
 
 <main>
-    <div class="notice" id="notice">
-      <div class="nt">
-        <span class="ntag">公告</span>
-        <b>【公告】学生党的早期项目：多模型调度 + 结果验证</b>
-        <span class="nd">早期原型，不是成品。调度和验证还没做出来，求试用、求批评。</span>
-      </div>
-      <div class="nact">
-        <button class="btn" id="noticeMore">看详情</button>
-        <button class="btn primary" id="noticeOk">知道了</button>
-      </div>
-    </div>
+    
 
   <!-- 主页 -->
   <section class="view on" id="v-home">
     <div class="topbar">
-      <div><h1>世界 AI · 主控台</h1><div class="sub">理解 → 组织 → 交付，主 AI 替你调动全世界的模型</div></div>
+      <div><h1>世界 AI · 主控台</h1><div class="sub">理解 → 组织 → 交付 · 目标：<b>一家未来科幻公司</b></div></div>
       <div class="right"><div class="search"><span>⌕</span><input id="q0" placeholder="搜索应用、能力、开源项目…"></div>
         <button class="btn primary" id="go0">交给主 AI</button></div>
     </div>
@@ -220,7 +231,7 @@
       <div class="card" data-go="market"><div class="ic" style="background:var(--black-soft)">▤</div><b>数据广场</b><p>模型能力、开源底座、交付案例集中展示</p><div class="go">去看 →</div></div>
       <div class="card" data-go="connector"><div class="ic" style="background:var(--violet-soft);color:var(--violet)">⚯</div><b>连接器</b><p>把能力装进 Claude Code / Codex / 豆包</p><div class="go">去装 →</div></div>
       <div class="card" data-go="onekey"><div class="ic" style="background:var(--green-soft);color:var(--green)">⚿</div><b>One key</b><p>一把 key + base_url + 额度</p><div class="go">去看 →</div></div>
-      <div class="card" data-go="matrix"><div class="ic" style="background:var(--amber-soft);color:var(--amber)">⊞</div><b>算力矩阵</b><p>先算任务难度，再决定花多少算力</p><div class="go">去算 →</div></div>
+      <div class="card" data-go="matrix"><div class="ic" style="background:var(--amber-soft);color:var(--amber)">⊞</div><b>算法矩阵</b><p>先算难度，再决定花多少算力</p><div class="go">去算 →</div></div>
     </div>
 
     <h3>它现在能做的（全部已验证）</h3>
@@ -230,6 +241,69 @@
     </table>
   </section>
 
+  <!-- 世界 AI · 调度架构（把已有的好页面放前面） -->
+  <section class="view" id="v-world">
+    <div class="topbar">
+      <div>
+        <h1>主 AI · 调度可视化</h1>
+        <div class="sub">方向：<b>Super Agent</b> · 事件进来 → 工单 → 路由 → 并行执行 → 掐断重派 → 验收交付</div>
+      </div>
+      <div class="right"><button class="btn" onclick="window.open('/superagent.html','_blank')">新窗口打开</button></div>
+    </div>
+
+    <div class="hero" style="background:#fff;border-left:3px solid var(--black)">
+      <h2 style="font-size:15px">问题在哪：单一模型，和你自己的注意力</h2>
+      <div style="font-size:12.5px;color:var(--ink2);line-height:1.95;margin-top:8px">
+        ① <b>单一模型有上限</b>：一个模型再强，一次也只能干一件事；复杂任务要么做不完，要么做得不准。<br>
+        ② <b>人的注意力是瓶颈</b>：能同时盯住的会话就那么几个，任务一多就漏看、忘了验收。<br>
+        ③ <b>成本不可见</b>：不知道哪个任务该用哪个模型，也不知道花了多少。<br>
+        <b style="color:var(--ink)">所以要做的不是"更聪明的模型"，是把一件大活拆开派出去、各自跑完、自动收回结果并判定通过与否。</b>
+      </div>
+      <div style="display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;font-size:11.5px;color:var(--sub2)">
+        <span class="tag ok">事件入口：一句话 / 后台 / 群消息 / issue / 定时</span>
+        <span class="tag ok">Router 只派不写</span>
+        <span class="tag ok">Worker 各自独立上下文</span>
+        <span class="tag ok">同动作两次即掐断</span>
+      </div>
+    </div>
+    <div class="card" style="background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:2px">主 AI 怎么调动模型（每一步都产生可查的记录）</div>
+      <div class="flow">
+        <div class="fnode"><div class="fn">01 输入</div><div class="ft">一句话</div><div class="fd">目标 + 验收标准</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fn">02 拆解</div><div class="ft">拆成 1..N 单元</div><div class="fd">每单元独立上下文</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode hot"><div class="fn">03 选模型</div><div class="ft">算法矩阵</div><div class="fd">复杂度 → 档位 → 最省且够用</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fn">04 执行</div><div class="ft">并行跑</div><div class="fd">工具 / 文件 / 命令白名单</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fn">05 闸门</div><div class="ft">垃圾过滤</div><div class="fd">空/复读/拒答/截断 掐断重派</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fn">06 判定</div><div class="ft">通过 / 不通过</div><div class="fd">可执行断言，不是"看着像"</div></div>
+        <div class="farrow">→</div>
+        <div class="fnode"><div class="fn">07 交付</div><div class="ft">产物 + 成本</div><div class="fd">文件、耗时、花了多少</div></div>
+      </div>
+    </div>
+    <iframe src="/superagent.html" title="调度架构" style="width:100%;height:1500px;border:0;border-radius:14px;background:#fff"></iframe>
+  </section>
+  <!-- 世界 AI · 汇总（只讲一句话，不重复内容） -->
+  <section class="view" id="v-worldhub">
+    <div class="topbar">
+      <div>
+        <h1>世界 AI</h1>
+        <div class="sub">一句话：<b>它负责"去哪找能力"</b> —— 模型、工具、能力市场、数据广场都是它的来源。</div>
+      </div>
+      <div class="right">
+        <span class="tag ok">模型 <b id="wModels">–</b></span>
+        <span class="tag ok">工具 <b id="wTools">–</b></span>
+        <span class="tag ok">能力 <b id="wCaps">–</b></span>
+        <span class="tag ok">通道 <b id="wChannels">–</b></span>
+      </div>
+    </div>
+    <div class="note" style="margin-top:6px">
+      四样东西各自有独立入口（左栏 · 能力市场 / 数据广场 / 模型 / 工具），这里只做汇总，不重复列内容。
+    </div>
+  </section>
   <!-- 能力市场 -->
   <section class="view" id="v-caps">
     <div class="topbar">
@@ -256,6 +330,7 @@
       <thead><tr><th style="width:10%">分数</th><th style="width:28%">名称</th><th>说明</th><th style="width:12%">验证</th><th style="width:10%">打开</th></tr></thead>
       <tbody id="capRes"><tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">在上面的框里搜一下。</td></tr></tbody>
     </table>
+      <div id="v-data"></div>
       <h3 style="margin-top:26px">数据广场（能力市场的一部分）</h3>
 <div class="hero">
       <h2>数据广场 · 能力匹配</h2>
@@ -305,15 +380,29 @@
       <div class="note">一把 Key 调用所有模型与数据接口。可在第三方客户端里配合 base_url 使用。</div>
       <div class="row" style="margin-top:12px"><button class="btn primary" id="copyBase">复制 base_url</button><code id="baseUrl">–</code></div>
     </div>
+    <h3>通道</h3>
     <table>
       <thead><tr><th style="width:28%">通道</th><th>base_url</th><th style="width:14%">密钥</th><th style="width:10%">模型数</th></tr></thead>
       <tbody id="keys"></tbody>
     </table>
+
+    <div id="v-models"></div>
+    <h3>文本 LLM（按档位）</h3>
+    <table>
+      <thead><tr><th style="width:34%">模型</th><th style="width:12%">档位</th><th style="width:16%">通道</th></tr></thead>
+      <tbody id="modelsText"></tbody>
+    </table>
+
+    <h3>图像 / 视频模型</h3>
+    <table>
+      <thead><tr><th style="width:34%">模型</th><th style="width:18%">类型</th><th style="width:16%">通道</th></tr></thead>
+      <tbody id="modelsMedia"></tbody>
+    </table>
   </section>
 
-  <!-- 算力矩阵 -->
+  <!-- 算法矩阵 -->
   <section class="view" id="v-matrix">
-    <div class="topbar"><div><h1>算力矩阵</h1><div class="sub">先算任务有多难，再决定花多少算力。够用就行。</div></div></div>
+    <div class="topbar"><div><h1>算法矩阵</h1><div class="sub">先算任务有多难，再决定花多少算力。够用就行。</div></div></div>
     <div class="hero">
       <h2>任务复杂度 → 档位 → 选模型</h2>
       <div class="row"><input id="task" placeholder="把这个仓库重构一下，要求并发安全，并写测试"><button class="btn primary" id="runPlan">算一下</button></div>
@@ -331,50 +420,73 @@
   <!-- 公告弹窗 -->
   <div class="mask" id="mask">
     <div class="modal">
-      <h2>【公告】一个学生党的早期项目：多模型调度 + 结果验证</h2>
-      <div class="mdate">求试用、求批评 · 2026-12-11</div>
+      <h2 class="zh">我不是来告诉世界答案的，我是来寻找能一起发现答案的人。</h2>
+      <h2 class="en">I am not here to hand the world answers. I am here to find people who can discover them with me.</h2>
+      <div class="mdate zh">一份公开邀请 · 2026-12-11 · 高一，休学中</div>
+      <div class="mdate en">An open invitation · 2026-12-11 · First-year high school, on leave</div>
 
-      <p>我是个学生，零经验，没钱，一个人做。先说清楚：<b>这是早期原型，不是成品</b>，我也不知道它最后能不能成。</p>
+      <p class="zh">我今年高一，休学了。没有公司，没有资金，没有团队，也没进过任何实验室。我能用的是现有的 AI、开源代码，和一点点算力。</p>
+      <p class="en">I am a first-year high-school student, currently on leave. No company, no funding, no team, no lab. What I have is existing AI, open-source code, and a little compute.</p>
 
-      <h3>一、我想解决的问题</h3>
-      <p>现在让 AI 生成东西很快，但确认它做对了很慢；可用的模型很多，却不知道每个任务该用哪个、花了多少钱。我想做一层：</p>
-      <ul>
-        <li>一个任务进来，选最便宜、够用的模型；</li>
-        <li>跑完自动检查结果（通过 / 没通过）；</li>
-        <li>显示每个任务花了多少钱。</li>
+      <p class="zh">但我不认为“有没有资格提出新东西”，应该由一个人的资金、学历和身份决定。</p>
+      <p class="en">But I do not accept that the right to propose something new should be decided by money, a degree, or a title.</p>
+
+      <p class="zh">我的一部分是自由的：可以思考，可以探索，可以想象一个还没出现的未来。<br>
+      另一部分的我，仍然困在现实的限制、重复的生活和看不到出口的循环里。<br>
+      有时候像是已经看见了远方，却还在水里挣扎，甚至不知道自己能不能游过去。</p>
+      <p class="en">Part of me is free: I can think, explore, imagine a future that does not exist yet.<br>
+      Another part is still trapped in real limits, a repetitive life, and a loop with no visible exit.<br>
+      Sometimes it feels like I can already see the far shore while still struggling in the water, not knowing whether I can swim there.</p>
+
+      <p class="zh">也许这正是我要找其他创造者的原因——<b>我不想永远停留在一个人的想象里。</b></p>
+      <p class="en">Perhaps that is exactly why I am looking for other creators — <b>I do not want to stay inside one person's imagination forever.</b></p>
+
+      <h3 class="zh">我在做什么</h3>
+      <h3 class="en">What I am building</h3>
+      <p class="zh">三个方向，都还没连起来，只是方向，欢迎被质疑：</p>
+      <p class="en">Three directions. None connected yet. They are directions, open to challenge:</p>
+      <ul class="zh">
+        <li><b>主 AI</b>：理解目标、组织模型与工具、把一件事真正做完并验收。</li>
+        <li><b>个体 AI</b>：持续理解一个人——经历、记忆、想法、目标。</li>
+        <li><b>世界 AI</b>：连接全球的模型、工具、软件与创造者。</li>
+      </ul>
+      <ul class="en">
+        <li><b>Main AI</b> — understand the goal, organise models and tools, actually finish the work and verify it.</li>
+        <li><b>Individual AI</b> — keep understanding one person: experience, memory, ideas, goals.</li>
+        <li><b>World AI</b> — connect models, tools, software and creators worldwide.</li>
       </ul>
 
-      <h3>二、现在有什么（真实情况）</h3>
-      <ul>
-        <li>已接入 70 多个模型的中转站（文本、代码、视频）</li>
-        <li>一个能力市场风格的界面（<b>以界面为主，底层未完成</b>）</li>
-        <li>套用了 DeepSeek 10 月 31 日发布的 Super-agent 开源原型</li>
-        <li>11 月的几个 demo</li>
-      </ul>
-      <p><b>没有的：</b>调度和验证目前还没做出来；没有用户，没有数据。</p>
+      <p class="zh">我想做的是一家<b>未来科幻公司</b>：不是一个更聪明的聊天框，而是一层能被人信任、能被验收的调度与验证系统——人只定方向、做验收，其余交给它。</p>
+      <p class="en">What I want to build is a <b>science-fiction company of the future</b>: not a smarter chat box, but a routing-and-verification layer people can trust and accept — you set direction and accept results; everything else is handled.</p>
 
-      <h3>三、接下来</h3>
-      <p>用 100 个小任务，对比"有筛选"和"无筛选"的成本与通过率，代码和数据公开。</p>
+      <h3 class="zh">致敬的精神，不是名字</h3>
+      <h3 class="en">Honouring the spirit, not the names</h3>
+      <p class="zh">
+        <b>中本聪</b>——独立思考尚未解决的问题，并公开提出可能性；<br>
+        <b>Linus Torvalds</b>——把想法做成真东西，让世界一起改；<br>
+        <b>Aaron Swartz</b>——开放、共享、人人有权参与创造。
+      </p>
+      <p class="en">
+        <b>Satoshi Nakamoto</b> — think independently about unsolved problems and publish possibilities;<br>
+        <b>Linus Torvalds</b> — turn ideas into real work and let the world improve it;<br>
+        <b>Aaron Swartz</b> — open, shared, and everyone has the right to create.
+      </p>
 
-      <h3>四、我踩过的坑</h3>
-      <p>让 Agent 一次做整个产品，做出来没法用；让它改界面里一个小方块也改不了。所以现在改成：<b>每次只做一小块，先写测试，通过才保留</b>。</p>
+      <h3 class="zh">想请你</h3>
+      <h3 class="en">What I am asking</h3>
+      <p class="zh">不需要先认同我。你可以不同意、可以批评、可以提出完全不同的方案——我更想看到真实的碰撞，而不是一片赞同。</p>
+      <p class="en">You do not have to agree with me first. Disagree, criticise, propose something entirely different — I would rather see real friction than unanimous approval.</p>
 
-      <h3>五、想请你</h3>
-      <ul>
-        <li>试一下 demo，告诉我哪里不对；</li>
-        <li>告诉我这个思路的漏洞；</li>
-        <li>如果你做过类似的调度或验证，说说你的办法；</li>
-        <li>有兴趣一起做的，留言或联系我。</li>
-      </ul>
-
-      <p style="margin-top:12px">仓库与许可证写在 GitHub 仓库里。<b>欢迎批评，也欢迎有人说"这没价值"，那样我能少走弯路。</b></p>
+      <p class="zh" style="margin-top:12px"><b>From Ideas to Creation.</b> 从一个人的想法，到一群人的创造。</p>
+      <p class="en" style="margin-top:12px"><b>From Ideas to Creation.</b> From one person's idea, to a group of people creating.</p>
 
       <div class="mfoot">
-        <button class="btn" id="mClose">关闭</button>
-        <button class="btn primary" id="mOk">知道了</button>
+        <button class="btn" id="mClose">关闭 / Close</button>
+        <button class="btn primary" id="mOk">知道了 / Got it</button>
       </div>
     </div>
   </div>
+
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -435,6 +547,27 @@ async function boot() {
     '<td>' + ((k.models || []).length) + '</td></tr>';
   $('channels').innerHTML = (keys.keys || []).map(row).join('');
   $('keys').innerHTML = (keys.keys || []).map(row).join('');
+  /* 模型拆分：文本 LLM vs 图像/视频 */
+  const MEDIA_RE = /image|img|video|t2v|i2v|seedance|wan|imagine|sora|veo|kling|runway|audio|tts|asr|embedding/i;
+  const allModels = [];
+  (keys.keys || []).forEach((k) => (k.models || []).forEach((m) => {
+    if (m && !allModels.some((x) => x.name === m)) allModels.push({ name: m, group: k.name || k.id });
+  }));
+  const tierOf = (n) => {
+    const s = n.toLowerCase();
+    if (/opus|gpt-6|gpt-5\.6|argon|max|pro|k3|4\.7/.test(s)) return '顶';
+    if (/sonnet|gpt-5|terra|sol|plus|k2\.[567]|glm-5|gemin/.test(s)) return '中';
+    if (/haiku|flash|mini|fast|lite|air/.test(s)) return '轻';
+    return '中';
+  };
+  const textModels = allModels.filter((m) => !MEDIA_RE.test(m.name));
+  const mediaModels = allModels.filter((m) => MEDIA_RE.test(m.name));
+  document.getElementById('modelsText').innerHTML = textModels.map((m) =>
+    '<tr><td><b>' + m.name + '</b></td><td>' + tierOf(m.name) + '</td><td style="color:var(--sub2)">' + m.group + '</td></tr>').join('');
+  document.getElementById('modelsMedia').innerHTML = mediaModels.map((m) => {
+    const t = /video|t2v|i2v|seedance|wan|sora|veo|kling/i.test(m.name) ? '视频' : /audio|tts|asr/i.test(m.name) ? '音频' : '图像';
+    return '<tr><td><b>' + m.name + '</b></td><td><span class="tag">' + t + '</span></td><td style="color:var(--sub2)">' + m.group + '</td></tr>';
+  }).join('');
 }
 
 /* 主页派活 */
@@ -489,7 +622,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => 
   catch (e) { $('cpNote').textContent = SNIP[b.dataset.copy]; }
 });
 
-/* 算力矩阵 */
+/* 算法矩阵 */
 $('runPlan').onclick = async () => {
   const task = $('task').value.trim();
   if (!task) return;
@@ -514,11 +647,11 @@ $('runPlan').onclick = async () => {
   $('runPlan').disabled = false; $('runPlan').textContent = '算一下';
 };
 
-document.getElementById('noticeOk').onclick = () => { document.getElementById('notice').style.display = 'none';  };
+
 document.getElementById('fabNotice').onclick = () => document.getElementById('mask').classList.add('on');
-document.getElementById('noticeMore').onclick = () => document.getElementById('mask').classList.add('on');
+
 document.getElementById('mClose').onclick = () => document.getElementById('mask').classList.remove('on');
-document.getElementById('mOk').onclick = () => { document.getElementById('mask').classList.remove('on'); document.getElementById('notice').style.display='none';  };
+document.getElementById('mOk').onclick = () => document.getElementById('mask').classList.remove('on');
 document.getElementById('mask').onclick = (e) => { if (e.target.id === 'mask') e.target.classList.remove('on'); };
 /* 每次打开都显示公告 */
 /* 能力市场 */
@@ -530,7 +663,7 @@ const CAP_LIST = [
   ['自进化 RSI', 'rsi', '自评 → 改自己 → 校验 → 回滚', '20 轮账本', '/rsi.html', 1, '♻'],
   ['白帽台 Kali', 'security', 'nmap / gobuster / nikto 白名单执行', '可执行', '/kali.html', 1, '⚔'],
   ['密钥管理', 'key', '一把 key + base_url + 额度', '9 组通道', '/keys.html', 1, '⚿'],
-  ['算力矩阵', 'router', '先算难度再决定花多少算力', '7 条闸门', '/matrix2.html', 1, '⊞'],
+  ['算法矩阵', 'router', '先算难度再决定花多少算力', '7 条闸门', '/matrix2.html', 1, '⊞'],
   ['点阵成真', 'canvas', '粒子从四处飞回拼成人像', '独立可用', '/dot-morph.html', 0, '✦'],
   ['能力交易', 'trade', '能力定价、分成、结算', '未做', '', 0, '◇'],
   ['跨设备记忆', 'sync', '个体 AI 记忆跟着人走', '未做', '', 0, '⇄'],
@@ -555,7 +688,7 @@ function renderCaps() {
 }
 renderCaps();
 
-document.getElementById('publishCap').onclick = () => alert('发布能力需要后端写入接口，这一步还没做。\n现在市面上的是本地已有的 12 条。');
+document.getElementById('publishCap').onclick = () => alert('发布能力需要后端写入接口，这一步还没做。现在市面上的是本地已有的 12 条。');
 
 const goCap = async () => {
   const q = document.getElementById('qcap').value.trim();
@@ -579,6 +712,97 @@ const goCap = async () => {
 };
 document.getElementById('goCap').onclick = goCap;
 document.getElementById('qcap').addEventListener('keydown', (e) => { if (e.key === 'Enter') goCap(); });
+
+/* ===== 中 / EN 语言切换 ===== */
+const I18N = {
+  '主页':'Home', '世界 AI · 调度':'World AI · Orchestration', '能力市场':'Capabilities',
+  'One key':'One key', '算法矩阵':'Algorithm Matrix',
+  '世界 AI · 主控台':'World AI · Console',
+  '理解 → 组织 → 交付，主 AI 替你调动全世界的模型':'Understand → Organize → Deliver. The Main AI mobilizes models for you.',
+  '说清你要什么，我给你做出来':'Say what you want. I build it.',
+  '比如：给我做一页产品介绍落地页':'e.g. build me a product landing page',
+  '交给主 AI':'Hand to Main AI', '搜索应用、能力、开源项目…':'Search apps, capabilities, repos…',
+  '主 AI':'Main AI', '个体 AI':'Individual AI', '世界 AI':'World AI',
+  '调度 · 拆解 · 派活 · 验收':'Orchestrate · Split · Dispatch · Verify',
+  '画像 · 规矩 · 教训':'Profile · Rules · Lessons', '检索 · 工具 · 模型':'Retrieval · Tools · Models',
+  '次派活':'dispatches', '条规则':'rules', '个可用模型':'models',
+  '进入主 AI':'Open Main AI', '进入个体 AI':'Open Individual AI', '进入世界 AI':'Open World AI',
+  '可用模型':'Models', '派活记录':'Dispatches', '论文入库':'Papers', '记忆规则':'Rules',
+  '数据广场':'Data Plaza', '模型能力、开源底座、交付案例集中展示':'Models, open-source base, delivery cases',
+  '把能力装进 Claude Code / Codex / 豆包':'Plug into Claude Code / Codex / Doubao',
+  '一把 key + base_url + 额度':'One key + base_url + quota',
+  '先算任务难度，再决定花多少算力':'Score task difficulty before spending compute',
+  '去看 →':'View →', '去装 →':'Install →', '去算 →':'Compute →',
+  '它现在能做的（全部已验证）':'What it can do today (all verified)',
+  '能力':'Capability', '说明':'Description', '状态':'Status', '打开':'Open',
+  '全部成果':'All results', '公告':'Notice',
+  '可以拿来用的能力，按「已验证 / 待验证」分开摆。点卡片直接用。':
+    'Usable capabilities, split into verified and pending. Click a card to use it.',
+  '找能力，例如：渗透 / 记忆 / 论文 / 出图':'Find a capability, e.g. pentest / memory / papers / images',
+  '搜索':'Search', '＋ 发布能力':'＋ Publish capability',
+  '已验证（能跑，点开就用）':'Verified (runs today)', '待验证 / 半成品':'Pending / half-built',
+  '搜索结果':'Search results', '数据广场（能力市场的一部分）':'Data Plaza (part of Capabilities)',
+  '数据广场 · 能力匹配':'Data Plaza · Capability matching', '匹配':'Match', '只看已验证':'Verified only',
+  '已接入的模型通道':'Connected model channels', '通道':'Channel', '模型数':'Models', '密钥':'Key',
+  '连接器':'Connector', '把我们主 AI 的能力，装进你已经在用的 Agent 里':
+    'Install our Main AI into the agents you already use',
+  '复制安装说明':'Copy install note', '复制说明':'Copy note',
+  '密钥管理':'Key management', '一把 Key 调用所有模型与数据接口。可在第三方客户端里配合 base_url 使用。':
+    'One key for all models and data endpoints. Works with base_url in third-party clients.',
+  '复制 base_url':'Copy base_url', '文本 LLM（按档位）':'Text LLMs (by tier)',
+  '图像 / 视频模型':'Image / Video models', '档位':'Tier', '类型':'Type',
+  '先算任务有多难，再决定花多少算力。够用就行。':'Score difficulty first, then decide compute. Good enough is enough.',
+  '任务复杂度 → 档位 → 选模型':'Task complexity → tier → model choice', '算一下':'Compute',
+  '成本系数':'Cost factor', '能力达标':'Capability fit', '成本优势':'Cost advantage', '档位贴合':'Tier fit', '总分':'Score',
+  '垃圾过滤闸门（花钱前先过这七条）':'Junk filter (seven checks before spending)',
+  '它怎么管理和调动':'How it manages and orchestrates',
+  '事件进来 → 工单 → 路由 → 并行执行 → 掐断重派 → 验收交付':
+    'Event → Ticket → Route → Parallel run → Kill & re-dispatch → Accept & deliver',
+  '新窗口打开':'Open in new window', '看详情':'Details', '知道了':'Got it', '关闭':'Close',
+  '内核在线 · 本机':'Kernel online · local', '未解之谜':'Unsolved Mystery',
+};
+let LANG = 'zh';
+const ORIGINAL = new WeakMap();
+function applyLang(lang) {
+  LANG = lang;
+  const dict = lang === 'en' ? I18N : Object.fromEntries(Object.entries(I18N).map(([k, v]) => [v, k]));
+  const walk = (node) => {
+    if (node.nodeType === 3) {
+      const raw = node.nodeValue;
+      const key = raw.trim();
+      if (!key) return;
+      if (!ORIGINAL.has(node)) ORIGINAL.set(node, raw);
+      const tgt = dict[key];
+      if (tgt) node.nodeValue = raw.replace(key, tgt);
+      else if (lang === 'zh' && ORIGINAL.has(node)) node.nodeValue = ORIGINAL.get(node);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (['SCRIPT','STYLE'].includes(node.tagName)) return;
+    for (const c of node.childNodes) walk(c);
+  };
+  walk(document.body);
+  document.getElementById('langBtn').textContent = lang === 'zh' ? '中 / EN' : 'EN / 中';
+  document.body.classList.toggle('lang-en', lang === 'en');
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}
+document.getElementById('langBtn').onclick = () => applyLang(LANG === 'zh' ? 'en' : 'zh');
+/* 世界 AI 汇总：只取四个数字 */
+(async function worldHub() {
+  try {
+    const [keys, plugins] = await Promise.all([
+      fetch('/api/relay/keys').then(r => r.json()).catch(() => ({})),
+      fetch('/api/plugins').then(r => r.json()).catch(() => ({})),
+    ]);
+    const models = new Set();
+    (keys.keys || []).forEach(k => (k.models || []).forEach(m => m && models.add(m)));
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('wModels', models.size);
+    set('wTools', plugins.total || (plugins.plugins || []).length);
+    set('wCaps', (typeof CAP_LIST !== 'undefined' ? CAP_LIST.length : 12));
+    set('wChannels', (keys.keys || []).length);
+  } catch (e) { /* ignore */ }
+})();
 
 boot();
 /* 视图路由：支持 #home / #caps / #market … */
