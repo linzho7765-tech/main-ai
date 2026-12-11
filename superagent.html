@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调度架构 · 世界 AI</title>
+<link rel="stylesheet" href="/light.css">
+<style>
+  .lane{margin-bottom:9px}
+  .flow{height:12px}
+</style>
+
+<link rel="stylesheet" href="/dark.css">
+<script src="/theme.js"></script>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="mk">W</span><div><b>世界 AI</b><span>v0.1 · 本机运行</span></div></div>
+    <nav class="nav">
+      <a href="/hub.html"><i>⌂</i>主页</a>
+      <a href="/market.html"><i>▤</i>能力市场</a>
+      <a href="/rank.html"><i>★</i>开源排位</a>
+      <a href="/superagent.html" class="on"><i>◈</i>调度架构</a>
+      <a href="/calls.html"><i>Σ</i>调用记录</a>
+      <a href="/world"><i>◐</i>主 AI 世界</a>
+    </nav>
+    <div class="side-foot">Router 不写代码<br>它负责派人</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div><h1>它怎么管理和调动</h1><div class="sub">事件进来 → 工单 → 路由 → 并行执行 → 掐断重派 → 验收交付</div></div>
+      <div class="top-right">
+        <span class="btn" id="p1">模型槽位 —</span>
+        <span class="btn" id="p2">能力工具 —</span>
+        <span class="btn" id="p3">任务 —</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">1</span><span class="lane-title">事件入口</span><span class="lane-sub">triggers</span></div>
+        <div class="nodes">
+          <div class="node"><b>你的一句话</b><span>语音 / 文字</span></div>
+          <div class="node"><b>网页后台</b><span>工单 / 需求</span></div>
+          <div class="node"><b>飞书 · 群聊</b><span>被 @ 就开工（规划）</span></div>
+          <div class="node"><b>GitHub</b><span>issue / PR（规划）</span></div>
+          <div class="node"><b>定时器</b><span>巡检 / 日报</span></div>
+        </div>
+      </div>
+      <div class="flow"></div>
+
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">2</span><span class="lane-title">Router · 常驻总控</span><span class="lane-sub">router</span></div>
+        <div class="nodes">
+          <div class="node hl"><b>意图理解</b><span>把话变成目标</span></div>
+          <div class="node"><b>任务拆解</b><span>1 → N 个独立子任务</span></div>
+          <div class="node"><b>模型路由</b><span>每件事挑最优模型</span></div>
+          <div class="node"><b>预算控制</b><span>token / 次数 / 超时</span></div>
+          <div class="node"><b>授权闸门</b><span>花钱先确认</span></div>
+        </div>
+      </div>
+      <div class="flow"></div>
+
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">3</span><span class="lane-title">任务队列 · 状态机</span><span class="lane-sub">queue</span></div>
+        <div class="nodes">
+          <div class="node"><b>待处理</b><span>排队 + 优先级</span></div>
+          <div class="node"><b>执行中</b><span>已派 Worker</span></div>
+          <div class="node"><b>等待授权</b><span>需要人点头</span></div>
+          <div class="node"><b>验证中</b><span>跑测试查产物</span></div>
+          <div class="node"><b>完成 / 失败</b><span>可验收可复盘</span></div>
+        </div>
+      </div>
+      <div class="flow"></div>
+
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">4</span><span class="lane-title">Worker 池 · 并行执行</span><span class="lane-sub">workers</span></div>
+        <div class="nodes">
+          <div class="node hl"><b>W1 · 调研</b><span class="mono">claude-opus-5-5</span><span>独立上下文</span></div>
+          <div class="node hl"><b>W2 · 写码</b><span class="mono">gpt-6.1-sol</span><span>独立上下文</span></div>
+          <div class="node hl"><b>W3 · 文案</b><span class="mono">deepseek-v4.1-flash</span><span>独立上下文</span></div>
+          <div class="node"><b>文件锁</b><span>同文件不许抢</span></div>
+          <div class="node"><b>重复检测</b><span>同动作超 2 次掐断</span></div>
+        </div>
+      </div>
+      <div class="flow"></div>
+
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">5</span><span class="lane-title">能力层 · 连接真实世界</span><span class="lane-sub">capabilities</span></div>
+        <div class="nodes">
+          <div class="node hl"><b>MCP 协议</b><span>JSON-RPC 工具发现</span></div>
+          <div class="node hl"><b>OpenAI / Anthropic</b><span>两套协议都通</span></div>
+          <div class="node"><b>HTTP 能力</b><span>任意 REST 变工具</span></div>
+          <div class="node"><b>SSH 远程</b><span>云端 Linux（未配置）</span></div>
+          <div class="node"><b>本机执行</b><span>写文件跑命令</span></div>
+          <div class="node"><b>GitHub 排位</b><span>只记录元数据</span></div>
+          <div class="node"><b>DeepSeek Bot</b><span>多 Bot + 主管（待接）</span></div>
+          <div class="node"><b>GPU / DeepInfra</b><span>推理云（待接）</span></div>
+        </div>
+      </div>
+      <div class="flow"></div>
+
+      <div class="lane">
+        <div class="lane-head"><span class="lane-no">6</span><span class="lane-title">交付与验收</span><span class="lane-sub">deliverables</span></div>
+        <div class="nodes">
+          <div class="node hl"><b>可编辑页面</b><span>可导出 HTML</span></div>
+          <div class="node"><b>可下载文件</b><span>代码 / 文档 / 数据</span></div>
+          <div class="node"><b>调用账本</b><span>可核算成本</span></div>
+          <div class="node"><b>验收状态</b><span>通过 / 驳回</span></div>
+        </div>
+      </div>
+
+      <h3 class="sec">保命机制 <small>主 AI 不能因为一个 Worker 卡死就整单失败</small></h3>
+      <div class="card" style="font-size:12.5px;color:#4a5568;line-height:2">
+        超时掐断 · 失败重派 · 进程树清理 · 断点续跑。<br>
+        事件只传 <span class="mono">plan / worker_start / tool_call / tool_result / final</span>，所以每一步都能看见、能重放。
+      </div>
+    </div>
+
+    <footer><b>一句话看懂：</b>Router 不会自己写代码，它负责把"你要的结果"切成独立小块，派给最擅长的模型，并行跑、带护栏、再收回来验收。</footer>
+  </div>
+</div>
+
+<script>
+'use strict';
+(async function () {
+  try {
+    const [state, relay] = await Promise.all([
+      fetch('/api/state').then((r) => r.json()),
+      fetch('/api/relay/keys').then((r) => r.json()),
+    ]);
+    const slots = (relay.keys || []).length;
+    const models = (relay.keys || []).reduce((s, k) => s + ((k.models || []).length || 0), 0) || 87;
+    const tools = (state.capabilities || []).reduce((s, c) => s + (c.tools || []).length, 0);
+    document.getElementById('p1').textContent = '模型槽位 ' + slots;
+    document.getElementById('p2').textContent = '能力工具 ' + tools + ' · 可用模型 ' + models;
+    document.getElementById('p3').textContent = '任务 ' + (state.runs || []).length;
+  } catch (e) { /* 静默 */ }
+})();
+</script>
+</body>
+</html>

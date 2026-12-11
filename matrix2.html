@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>算力矩阵 · 未解之谜</title>
+<style>
+  :root{--black:#0a0a0a;--b1:#101012;--b2:#161618;--b3:#1d1d20;--line:#2a2a2e;--line2:#37373c;
+    --tx:#ededf0;--tx2:#9a9aa3;--tx3:#5e5e66;--w:#fff;--ok:#3ddc97;--warn:#ffb84d;--bad:#ff5a6e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--black);color:var(--tx);font:13.5px/1.65 -apple-system,"PingFang SC","Microsoft YaHei UI",sans-serif;
+    -webkit-font-smoothing:antialiased;height:100vh;overflow:auto}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 28px 70px}
+  h1{font-size:24px;font-weight:600;color:var(--w);letter-spacing:-.01em}
+  .sub{font-size:12.5px;color:var(--tx2);margin-top:6px;max-width:700px}
+  .card{background:var(--b2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  input[type=text]{flex:1;min-width:240px;background:var(--b1);border:1px solid var(--line2);border-radius:9px;
+    color:var(--tx);font:inherit;font-size:13px;padding:10px 12px;outline:0}
+  input[type=text]:focus{border-color:#4a4a52}
+  button{background:var(--black);color:var(--w);border:1px solid var(--line2);border-radius:9px;
+    padding:9px 16px;font:inherit;font-size:12.5px;cursor:pointer}
+  button:hover{background:var(--b3)}
+  h2{font-size:13px;font-weight:600;color:var(--w);margin:22px 0 8px}
+  /* 复杂度仪表 */
+  .gauge{margin-top:14px}
+  .gauge .track{height:6px;border-radius:3px;background:var(--b3);overflow:hidden;margin-top:8px}
+  .gauge .fill{height:100%;background:var(--w);transition:width .3s}
+  .gauge .lbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--tx3);margin-top:6px}
+  /* 矩阵表 */
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:500;font-size:11.5px;color:var(--tx3);padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .nm{color:var(--w);font-weight:500}
+  .m{display:inline-block;min-width:34px;text-align:right;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--tx2)}
+  .s{font-family:ui-monospace,Consolas,monospace;color:var(--w);font-weight:600}
+  .bar{height:3px;background:var(--b3);border-radius:2px;margin-top:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--w)}
+  /* 决策 */
+  .decide{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .decide .big{font-size:20px;font-weight:600;color:var(--w)}
+  .pill{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--tx3)}
+  .pill.ok{color:var(--ok);border-color:rgba(61,220,151,.4)}
+  .pill.warn{color:var(--warn);border-color:rgba(255,184,77,.4)}
+  .rules li{list-style:none;display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .rules li b{color:var(--w);font-weight:500;flex:0 0 210px}
+  .rules li span{color:var(--tx2)}
+  .note{font-size:11.5px;color:var(--tx3);margin-top:12px;line-height:1.9}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--tx2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>算力矩阵</h1>
+  <div class="sub">先算任务有多难，再决定花多少算力。目标是：够用就行，不为垃圾输出付费。</div>
+
+  <div class="card">
+    <div class="row">
+      <input type="text" id="task" placeholder="写下你要做的事，例如：把这个仓库重构一下，要求并发安全，并写测试">
+      <button id="run">算一下</button>
+    </div>
+    <div class="gauge" id="gauge" style="display:none">
+      <div class="lbl"><span>任务复杂度</span><span id="cnum">–</span></div>
+      <div class="track"><div class="fill" id="cfill" style="width:0%"></div></div>
+      <div class="lbl"><span>最低可用档位</span><span id="ctier">–</span></div>
+    </div>
+  </div>
+
+  <div class="card" id="decideCard" style="display:none">
+    <h2 style="margin-top:0">决策</h2>
+    <div class="decide">
+      <div>
+        <div class="big" id="pick">–</div>
+        <div class="note" id="reason" style="margin-top:4px"></div>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="big" id="saved">–</div>
+        <div class="note" style="margin-top:4px">相比最贵模型省下的比例</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>矩阵（前 8 个候选）</h2>
+  <div class="card" style="padding:10px 14px">
+    <table>
+      <thead><tr><th style="width:34%">模型</th><th>档</th><th>成本系数</th><th>能力达标</th><th>成本优势</th><th>档位贴合</th><th style="width:12%">总分</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" style="color:var(--tx3);padding:18px 8px">先在上面写一句任务。</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>垃圾过滤闸门（花钱之前先过这七条）</h2>
+  <div class="card" style="padding:8px 16px">
+    <ul class="rules" id="rules"></ul>
+    <div class="note" id="gateNote"></div>
+  </div>
+
+  <div class="note" id="honesty"></div>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const TIER = ['轻', '中', '重', '顶'];
+
+$('run').onclick = async () => {
+  const task = $('task').value.trim();
+  if (!task) return;
+  $('run').disabled = true; $('run').textContent = '算…';
+  try {
+    const res = await fetch('/api/router/plan', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ task }),
+    });
+    const j = await res.json();
+    if (!j.ok) throw new Error(j.error || '失败');
+
+    $('gauge').style.display = 'block';
+    $('cnum').textContent = j.complexity + ' / 100';
+    $('cfill').style.width = j.complexity + '%';
+    $('ctier').textContent = TIER[j.needTier] + '（tier ' + j.needTier + '）';
+
+    $('decideCard').style.display = 'block';
+    $('pick').textContent = j.decision.model;
+    $('reason').textContent = j.decision.reason;
+    $('saved').textContent = j.decision.savedVsMostExpensive;
+
+    $('rows').innerHTML = j.candidates.map((c) => {
+      return '<tr>' +
+        '<td><div class="nm">' + c.name + '</div><div style="font-size:10.5px;color:var(--tx3)">' + (c.group || '') + '</div></td>' +
+        '<td class="m">' + TIER[c.tier] + '</td>' +
+        '<td class="m">×' + c.cost + '</td>' +
+        '<td class="m">' + c.matrix.能力达标 + '</td>' +
+        '<td class="m">' + c.matrix.成本优势 + '</td>' +
+        '<td class="m">' + c.matrix.档位贴合 + '</td>' +
+        '<td><div class="s">' + c.score.toFixed(3) + '</div><div class="bar"><i style="width:' + Math.round(c.score * 100) + '%"></i></div></td>' +
+        '</tr>';
+    }).join('');
+
+    $('rules').innerHTML = j.junkGate.rules.map((r) =>
+      '<li><b>' + r.name + '</b><span>' + r.why + '</span></li>').join('');
+    $('gateNote').textContent = j.junkGate.note;
+    $('honesty').textContent = '说明：' + j.honesty;
+  } catch (e) {
+    $('rows').innerHTML = '<tr><td colspan="7" style="color:var(--bad)">' + e.message + '</td></tr>';
+  }
+  $('run').disabled = false; $('run').textContent = '算一下';
+};
+$('task').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('run').click(); });
+</script>
+</body>
+</html>

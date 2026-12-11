@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据广场 · Creator Platform</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0d;--blue:#2f2f37;--text:#ededf0;--muted:#8e8e97;--line:#202025}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}aside{position:fixed;inset:0 auto 0 0;width:216px;background:#121214;border-right:1px solid var(--line);padding:30px 18px;display:flex;flex-direction:column}.brand{font-size:17px;font-weight:750;letter-spacing:-.5px;padding:0 12px 32px}.brand b{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--blue);color:white;border-radius:9px;margin-right:9px}nav{display:grid;gap:8px}nav a{padding:11px 15px;border-radius:9px;color:#8e8e97;display:flex;gap:13px;align-items:center}nav a:hover{background:#17171b}nav a[aria-current]{background:#1a1a1e;color:var(--blue);font-weight:650}.nav-icon{width:18px;text-align:center;font-size:17px}.aside-note{margin-top:auto;padding:20px 12px 0;color:var(--muted);font-size:12px}main{margin-left:216px;padding:38px 44px 48px;max-width:1600px}header{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:30px}h1{font-size:26px;line-height:1.3;margin:0 0 8px;letter-spacing:1px}.subtitle{margin:0;color:var(--muted);font-size:13px}.search{display:flex;align-items:center;gap:10px;background:#121214;border:1px solid var(--line);border-radius:10px;padding:10px 14px;width:300px;color:var(--muted)}input{border:0;outline:0;width:100%;font:inherit;background:transparent;color:var(--text)}.search:focus-within{border-color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:32px}.stat{background:#121214;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;justify-content:space-between;align-items:center}.stat-label{font-size:13px;color:#8e8e97}.stat-value{font-size:28px;font-weight:700;line-height:1.4;margin-top:7px}.stat-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#1a1a1e;color:var(--blue);font-size:20px}section{margin-top:28px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:15px}h2{font-size:17px;margin:0;display:flex;align-items:center;gap:9px}h2:before{content:"";width:4px;height:17px;background:var(--blue);border-radius:3px}.section-note{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#121214;border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}.card h3{font-size:14px;margin:0 0 10px;overflow-wrap:anywhere}.card p{font-size:13px;color:#8e8e97;margin:0}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.badge{font-size:12px;background:#1a1a1e;color:var(--blue);border-radius:6px;padding:3px 8px;white-space:nowrap}.meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:#8e8e97;font-size:12px}.stars{color:#8e8e97}.artifact{display:block;transition:transform .15s,border-color .15s}.artifact:hover{transform:translateY(-2px);border-color:#a7bfff}.artifact:focus-visible,nav a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.artifact-mark{background:#1a1a1e;color:var(--blue);border-radius:9px;width:38px;height:38px;display:grid;place-items:center;margin-bottom:16px;font-size:20px}.artifact .open{color:var(--blue)}.empty{grid-column:1/-1;padding:30px;text-align:center;background:#121214;border:1px dashed #dce3ef;border-radius:13px;color:var(--muted)}footer{color:#8e8e97;font-size:12px;margin-top:30px} @media(min-width:1600px){main{margin-right:auto}}@media(max-width:1100px){main{padding:28px 24px}.stats{gap:12px}.stat{padding:16px}.stat-icon{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){aside{width:72px;padding:24px 8px}.brand{padding:0 0 26px;text-align:center}.brand b{margin:0}.brand span,nav .nav-label,.aside-note{display:none}nav a{justify-content:center;padding:12px 0}main{margin-left:72px;padding:24px 16px}header{align-items:stretch;flex-direction:column;gap:18px}.search{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start}.section-note{text-align:right}h1{font-size:23px}.stat-value{font-size:24px}}
+
+aside{background:#08080a}nav a{border-radius:14px}nav a[aria-current]{color:#ededf0;background:#2f2f37}.search,.card,.empty{border-radius:16px}.empty{border-color:#202025}h1{font-size:24px}h2{font-size:14px}.stat-value{font-size:26px}.badge,.artifact .open{color:#c9c9d2}.update{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 16px;margin-bottom:20px;border:1px solid #2a2a31;border-radius:14px;background:#121214;font-size:13px;color:#8e8e97}.update strong{color:#ededf0;margin-right:12px}.update button{flex-shrink:0;background:#2f2f37;color:#ededf0;border:0;border-radius:14px;padding:8px 16px;font:inherit;cursor:pointer}.update[hidden]{display:none}button:focus-visible,input:focus-visible{outline:2px solid #c9c9d2;outline-offset:3px}.meta{flex-wrap:wrap}.update button:hover{background:#232329}
+.bench{background:#121214;border:1px solid var(--line);border-radius:16px;padding:20px}.bench-row{display:flex;gap:10px;flex-wrap:wrap}.bench-row input,.bench-row select{background:#0b0b0d;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--text);font:inherit}.bench-row input{flex:1;min-width:220px;width:auto}.bench-row button{background:#2f2f37;color:#ededf0;border:0;border-radius:14px;padding:10px 20px;font:inherit;cursor:pointer}.bench-row button:disabled{opacity:.6;cursor:wait}.bench-out{margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0b0d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;max-height:320px;overflow:auto}.bench-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}.price{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fix-black.css">
+</head>
+<body>
+<aside aria-label="侧边导航">
+<div class="brand"><b>C</b><span>Creator Platform</span></div>
+<nav aria-label="主导航">
+<a href="/hub.html" title="主页"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">主页</span></a>
+<a href="/console.html" title="指挥台"><span class="nav-icon" aria-hidden="true">▣</span><span class="nav-label">指挥台</span></a>
+<a href="/plaza-dark.html" aria-current="page" title="数据广场"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">数据广场</span></a>
+<a href="/rank.html" title="开源排位"><span class="nav-icon" aria-hidden="true">♧</span><span class="nav-label">开源排位</span></a>
+<a href="/superagent.html" title="调度架构"><span class="nav-icon" aria-hidden="true">◇</span><span class="nav-label">调度架构</span></a>
+<a href="/logs.html" title="日志"><span class="nav-icon" aria-hidden="true">≡</span><span class="nav-label">日志</span></a>
+</nav><div class="aside-note">创作资源，一站汇聚<br>Creator Platform</div>
+</aside>
+<main>
+<header><div><h1>数据广场</h1><p class="subtitle">模型 · 开源底座 · 交付案例</p></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索模型、开源项目、交付案例" aria-label="搜索模型、开源项目、交付案例"></label></header>
+<div class="update" id="update"><span><strong>本次更新</strong>模型能力、开源底座与交付案例集中展示。</span><button type="button" id="dismiss-update">知道了</button></div>
+<div class="stats" aria-label="数据概览">
+<div class="stat"><div><div class="stat-label">可用模型</div><div class="stat-value" id="models-count">暂无</div></div><span class="stat-icon" aria-hidden="true">◈</span></div>
+<div class="stat"><div><div class="stat-label">开源底座</div><div class="stat-value" id="oss-count">暂无</div></div><span class="stat-icon" aria-hidden="true">⌘</span></div>
+<div class="stat"><div><div class="stat-label">交付产物</div><div class="stat-value" id="artifacts-count">暂无</div></div><span class="stat-icon" aria-hidden="true">▧</span></div>
+<div class="stat"><div><div class="stat-label">任务记录</div><div class="stat-value" id="runs-count">暂无</div></div><span class="stat-icon" aria-hidden="true">☷</span></div>
+</div>
+<section aria-labelledby="bench-title"><div class="section-head"><h2 id="bench-title">调用测试台</h2><span class="section-note">选一个智能体，发一条指令</span></div>
+<div class="bench"><div class="bench-row"><input id="bench-prompt" type="text" placeholder="输入测试指令" aria-label="测试指令"><select id="bench-agent" aria-label="智能体"><option value="claude">claude</option><option value="codex">codex</option><option value="deepseek">deepseek</option></select><button type="button" id="bench-run">测试</button></div>
+<div class="bench-out" id="bench-out" aria-live="polite" hidden></div>
+<div class="bench-meta"><span>状态：<b id="bench-status">未调用</b></span><span>耗时：<b id="bench-ms">暂无</b></span></div>
+<div class="price"><div>计价：<span id="price-text">读取中…</span></div><div>本次调用 tokens：<span id="bench-tokens">暂无</span></div></div></div></section>
+<section aria-labelledby="models-title"><div class="section-head"><h2 id="models-title">模型能力</h2><span class="section-note">已接入的模型服务</span></div><div class="grid" id="models" aria-live="polite"><div class="empty">暂无</div></div></section>
+<section aria-labelledby="oss-title"><div class="section-head"><h2 id="oss-title">开源底座</h2><span class="section-note">所有分类汇总 · Stars 前 9</span></div><div class="grid" id="oss" aria-live="polite"><div class="empty">暂无</div></div></section>
+<section aria-labelledby="artifacts-title"><div class="section-head"><h2 id="artifacts-title">交付案例</h2><span class="section-note">点击卡片，在新窗口查看产物</span></div><div class="grid" id="artifacts" aria-live="polite"><div class="empty">暂无</div></div></section>
+<footer>数据来自当前平台接口与开源排行；搜索仅筛选已展示的资源。</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = { models: [], oss: [], artifacts: [] };
+const value = v => v === null || v === undefined || v === '' ? '暂无' : String(v);
+const list = v => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : [];
+function el(tag, className, text) { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; }
+function count(id, n) { $(id).textContent = n > 0 ? n.toLocaleString('zh-CN') : '暂无'; }
+function render() {
+  const query = $('search').value.trim().toLocaleLowerCase();
+  for (const kind of ['models', 'oss', 'artifacts']) {
+    const host = $(kind); host.replaceChildren();
+    const rows = data[kind].filter(item => [item.name, item.full_name, item.title, item.subtitle, typeof item.license === 'string' ? item.license : item.license?.name].some(v => v != null && String(v).toLocaleLowerCase().includes(query)) || !query);
+    for (const item of rows) {
+      const hasId = item.id !== undefined && item.id !== null && String(item.id) !== '';
+      const card = el(kind === 'artifacts' && hasId ? 'a' : 'article', 'card' + (kind === 'artifacts' && hasId ? ' artifact' : ''));
+      if (kind === 'models') {
+        const top = el('div', 'card-top'); top.append(el('h3', '', value(item.name)), el('span', 'badge', (Array.isArray(item.models) ? item.models.length + ' 个模型' : '暂无'))); card.append(top, el('p', '', '模型服务'));
+      } else if (kind === 'oss') {
+        card.append(el('h3', '', value(item.full_name)));
+        const meta = el('div', 'meta');
+        const stars = typeof item.stars === 'number' && Number.isFinite(item.stars) && item.stars >= 0 ? item.stars.toLocaleString('zh-CN') : '暂无';
+        meta.append(el('span', 'stars', '★ ' + stars), el('span', '', 'License · ' + value(typeof item.license === 'object' ? item.license?.spdx_id || item.license?.name : item.license))); card.append(meta);
+      } else {
+        if (hasId) { card.href = '/api/artifact?id=' + encodeURIComponent(String(item.id)); card.target = '_blank'; card.rel = 'noopener noreferrer'; }
+        card.append(el('div', 'artifact-mark', '▧'), el('h3', '', value(item.title || item.name)), el('p', '', value(item.subtitle)));
+        const meta = el('div', 'meta'); const date = item.createdAt ? new Date(item.createdAt) : null;
+        meta.append(el('span', '', date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('zh-CN') : '暂无'), el('span', 'open', hasId ? '查看产物 ↗' : '暂无')); card.append(meta);
+      }
+      host.append(card);
+    }
+    if (!rows.length) host.append(el('div', 'empty', '暂无'));
+  }
+}
+async function read(url) { const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 12000); try { const response = await fetch(url, { signal: controller.signal, cache: 'no-store' }); if (!response.ok) throw new Error(String(response.status)); const json = await response.json(); if (!json || typeof json !== 'object' || json.ok === false) throw new Error('Invalid data'); return json; } finally { clearTimeout(timeout); } }
+$('dismiss-update').addEventListener('click', () => { $('update').hidden = true; });
+$('search').addEventListener('input', render);
+Promise.allSettled([
+  read('/api/relay/keys').then(json => { data.models = list(json.keys); count('models-count', data.models.reduce((n, item) => n + (Array.isArray(item.models) ? item.models.length : 0), 0)); render(); }),
+  read('/oss-rank.json').then(json => { const categories = Array.isArray(json.categories) ? json.categories : Object.values(json.categories || {}); const items = categories.flatMap(category => list(category?.items)); items.sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0)); const unique = [...new Map(items.filter(item => item.full_name).map(item => [item.full_name, item])).values()]; unique.sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0)); data.oss = unique.slice(0, 9); count('oss-count', unique.length); render(); }),
+  read('/api/state').then(json => { data.artifacts = list(json.artifacts); count('artifacts-count', data.artifacts.length); count('runs-count', list(json.runs).length); render(); })
+]);
+
+let pricing = null;
+function showPricing() {
+  const p = pricing;
+  const ok = p && (Number.isFinite(Number(p.inputPerM)) && p.inputPerM !== undefined || Number.isFinite(Number(p.outputPerM)) && p.outputPerM !== undefined);
+  $('price-text').textContent = ok ? '输入 ' + p.inputPerM + ' / 输出 ' + p.outputPerM + ' ' + (p.currency || '') + ' 每百万 token' : '计费未配置';
+}
+async function runBench() {
+  const prompt = $('bench-prompt').value.trim();
+  if (!prompt) { $('bench-prompt').focus(); return; }
+  const btn = $('bench-run'), out = $('bench-out');
+  btn.disabled = true; btn.textContent = '调用中…';
+  out.hidden = false; out.textContent = '';
+  $('bench-status').textContent = '进行中'; $('bench-ms').textContent = '暂无'; $('bench-tokens').textContent = '暂无';
+  const started = performance.now();
+  let before = null;
+  try { before = (await read('/api/model-calls')).totals || null; } catch (e) { /* 读不到则不显示 tokens */ }
+  try {
+    const response = await fetch('/api/agents/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: $('bench-agent').value, prompt }) });
+    const json = await response.json();
+    const ms = json.ms != null ? json.ms : Math.round(performance.now() - started);
+    out.textContent = json.output || json.error || '（无返回文本）';
+    $('bench-status').textContent = response.ok && json.ok ? '成功' : '失败' + (json.error ? '：' + json.error : '');
+    $('bench-ms').textContent = (ms / 1000).toFixed(2) + ' 秒';
+  } catch (error) {
+    out.textContent = String(error && error.message || error);
+    $('bench-status').textContent = '失败'; $('bench-ms').textContent = ((performance.now() - started) / 1000).toFixed(2) + ' 秒';
+  } finally {
+    btn.disabled = false; btn.textContent = '测试';
+  }
+  try {
+    const after = (await read('/api/model-calls')).totals;
+    if (before && after) {
+      const din = after.tokensIn - before.tokensIn, dout = after.tokensOut - before.tokensOut;
+      $('bench-tokens').textContent = din + dout > 0 ? '输入 ' + din + ' / 输出 ' + dout : '接口未记录本次 tokens（外部智能体可能不计入）';
+    } else { $('bench-tokens').textContent = '暂无'; }
+  } catch (e) { $('bench-tokens').textContent = '暂无'; }
+}
+$('bench-run').addEventListener('click', runBench);
+$('bench-prompt').addEventListener('keydown', e => { if (e.key === 'Enter') runBench(); });
+read('/api/state').then(json => { pricing = json.config && json.config.pricing || null; showPricing(); }).catch(() => showPricing());
+</script>
+</body>
+</html>

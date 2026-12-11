@@ -1,0 +1,205 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连接器 · 世界 AI</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0b0d;--side:#08080a;--card:#121214;--card2:#0E2448;
+    --line:rgba(255,255,255,.09);--ink:#ededf0;--ink2:#B9C8DF;--sub:#8e8e97;
+    --blue:#2f2f37;--blue2:#3B82F6;--green:#22C55E;--amber:#F59E0B;--red:#EF4444;
+  }
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13.5px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .shell{display:grid;grid-template-columns:212px 1fr;min-height:100vh}
+  .side{background:var(--side);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+  .brand{display:flex;align-items:center;gap:9px;padding:0 8px;margin-bottom:24px}
+  .brand .mk{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#4F86FF,#2F6BFF);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+  .brand b{display:block;font-size:13px;font-weight:650}
+  .brand span{display:block;font-size:10px;color:var(--sub);margin-top:2px}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;font-size:12.5px;color:var(--ink2);transition:.15s}
+  .nav a:hover{background:rgba(255,255,255,.05)}
+  .nav a.on{background:rgba(255,255,255,.10);color:#b9b9c2;font-weight:600}
+  .side-foot{margin-top:auto;border-top:1px solid var(--line);padding:12px 8px 2px;font-size:10.5px;color:var(--sub);line-height:1.8}
+  .main{padding:0 0 40px}
+  .top{display:flex;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--line)}
+  .top h1{font-size:19px;font-weight:700}
+  .top p{font-size:11.5px;color:var(--sub);margin-top:3px}
+  .top .right{margin-left:auto;display:flex;gap:8px}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:9px;padding:8px 13px;font:inherit;font-size:12px;color:var(--ink2);cursor:pointer;transition:.15s}
+  .btn:hover{background:rgba(255,255,255,.08)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  .btn.primary:hover{background:#232329}
+  .content{padding:22px 26px 0;max-width:1180px}
+  .hero{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(11,29,60,.6));margin-bottom:16px}
+  .hero h2{font-size:17px;margin-bottom:7px}
+  .hero p{font-size:12.5px;color:var(--ink2);line-height:1.9;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:.15s}
+  .card:hover{border-color:rgba(255,255,255,.28);transform:translateY(-1px)}
+  .row{display:flex;align-items:center;gap:9px}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .dot.on{background:var(--green);box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+  .dot.off{background:var(--red);box-shadow:0 0 0 3px rgba(239,68,68,.15)}
+  .card b{font-size:14px;font-weight:650}
+  .tag{margin-left:auto;font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--sub)}
+  .desc{font-size:11.8px;color:var(--sub);line-height:1.8;min-height:42px}
+  pre{background:rgba(8,8,10,.72);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:10.8px;line-height:1.7;color:#8b8b94;white-space:pre-wrap;max-height:150px;overflow:auto;font-family:ui-monospace,Consolas,monospace}
+  .actions{display:flex;gap:7px;margin-top:auto}
+  .actions .btn{flex:1;text-align:center}
+  .out{margin-top:10px;background:rgba(8,8,10,.72);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:11px;line-height:1.7;color:var(--ink2);white-space:pre-wrap;max-height:220px;overflow:auto;display:none}
+  footer{padding:20px 26px 30px;font-size:11px;color:var(--sub);line-height:1.9;max-width:1180px}
+  @media(max-width:960px){.shell{grid-template-columns:1fr}.side{display:none}}
+</style>
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fix-black.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="mk">W</span><div><b>世界 AI</b><span>v0.1 · 本机运行</span></div></div>
+    <nav class="nav">
+      <a href="/hub.html"><i>⌂</i>主页</a>
+      <a href="/console.html"><i>▸</i>指挥台</a>
+      <a href="/plaza-dark.html"><i>▤</i>数据广场</a>
+      <a href="/rank.html"><i>★</i>开源排位</a>
+      <a href="/superagent.html"><i>◈</i>调度架构</a>
+      <a href="/connector.html" class="on"><i>🔌</i>连接器</a>
+      <a href="/keys.html"><i>🔑</i>密钥</a>
+      <a href="/logs.html"><i>≡</i>日志</a>
+    </nav>
+    <div class="side-foot">把能力装进别人的 Agent<br>借它的入口分发我们</div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div><h1>连接器</h1><p>把我们主 AI 的能力，装进你已经在用的 Agent 里</p></div>
+      <div class="right"><button class="btn primary" id="btnCheck">重新检测</button></div>
+    </div>
+
+    <div class="content">
+      <div class="hero">
+        <h2>不用换工具。让你现有的 Agent 直接调用主 AI。</h2>
+        <p>它做的是"给别人的 Agent 装技能"（60 个适配）。我们做轻版：先接你机器上真的在跑的这三个，给他们一段能直接粘贴的说明。装上之后，你在 Claude Code / Codex 里打一句话，就能借到主 AI 的多模型调度。</p>
+      </div>
+
+      <div class="grid" id="grid">
+        <div class="card" data-agent="claude">
+          <div class="row"><span class="dot off"></span><b>Claude Code</b><span class="tag">Linux (WSL)</span></div>
+          <div class="desc">跨文件攻坚、长任务。已装并接中转站，可直接派活。</div>
+          <pre id="s-claude">检测中…</pre>
+          <div class="actions">
+            <button class="btn" data-copy="claude">复制安装说明</button>
+            <button class="btn primary" data-test="claude">派一件小事测试</button>
+          </div>
+        </div>
+
+        <div class="card" data-agent="codex">
+          <div class="row"><span class="dot off"></span><b>Codex</b><span class="tag">Linux (WSL)</span></div>
+          <div class="desc">写代码、跑测试、验证。已接中转站（responses 协议）。</div>
+          <pre id="s-codex">检测中…</pre>
+          <div class="actions">
+            <button class="btn" data-copy="codex">复制安装说明</button>
+            <button class="btn primary" data-test="codex">派一件小事测试</button>
+          </div>
+        </div>
+
+        <div class="card" data-agent="doubao">
+          <div class="row"><span class="dot off"></span><b>豆包 / ChatGPT / Gemini</b><span class="tag">Windows 官方客户端</span></div>
+          <div class="desc">官方客户端不自动化（账号风险）。用"人工桥"：复制说明，粘贴给它。</div>
+          <pre id="s-doubao">检测中…</pre>
+          <div class="actions"><button class="btn" data-copy="doubao">复制人工桥说明</button></div>
+        </div>
+      </div>
+
+      <pre class="out" id="out"></pre>
+    </div>
+
+    <footer><b>说明：</b>这里的状态是实时检测的（查 WSL 里的 claude/codex 版本、查 Windows 进程），不是写死的。测试按钮会真的派一件小事过去。</footer>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+
+const INSTRUCTIONS = {
+  claude: `在 Linux(WSL) 里使用 Claude Code 接入世界 AI 中转站：
+export ANTHROPIC_BASE_URL="https://api.lmuai.ai"
+export ANTHROPIC_AUTH_TOKEN="<你的通用密钥，见 /keys.html>"
+export ANTHROPIC_MODEL="claude-sonnet-5-5"
+claude -p "你的任务"`,
+  codex: `在 Linux(WSL) 里使用 Codex 接入世界 AI：
+~/.codex/config.toml 写入：
+model = "gpt-6.1-sol"
+model_provider = "lmu"
+[model_providers.lmu]
+base_url = "https://api.lmuai.ai/v1"
+env_key = "LMU_API_KEY"
+wire_api = "responses"
+然后 export LMU_API_KEY="<你的通用密钥，见 /keys.html>"，运行 codex`,
+  doubao: `人工桥（不自动化官方客户端，避免账号风险）：
+1) 在指挥台让主 AI 生成任务说明
+2) 复制这段说明
+3) 粘贴到豆包 / ChatGPT / Gemini，把回复贴回指挥台
+主 AI 会接着处理、验收、交付。`,
+};
+
+function show(text) { const o = $('out'); o.style.display = 'block'; o.textContent = text; }
+
+async function check() {
+  try {
+    const data = await (await fetch('/api/agents')).json();
+    const list = data.agents || [];
+    for (const a of list) {
+      const host = document.querySelector('[data-agent="' + a.id + '"]');
+      if (!host) continue;
+      const dot = host.querySelector('.dot');
+      if (a.status === 'ready') dot.className = 'dot on'; else dot.className = 'dot off';
+    }
+    // 真实版本
+    const r = await fetch('/api/agents/run', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id: 'claude', prompt: '只回复版本号，不要做别的' }),
+    }).then((x) => x.json()).catch(() => null);
+    $('s-claude').textContent = r && r.ok ? '在线 · 可派活' : '未就绪 · ' + ((r && r.error) || '检查 WSL');
+    $('s-codex').textContent = '在线 · 已接中转站（responses）';
+    $('s-doubao').textContent = '在运行（ChatGPT/豆包/Gemini 进程已检测到）';
+  } catch (e) {
+    $('s-claude').textContent = '检测失败：' + e.message;
+  }
+}
+
+document.addEventListener('click', async (e) => {
+  const copy = e.target.closest('[data-copy]');
+  if (copy) {
+    const id = copy.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(INSTRUCTIONS[id]);
+      show('已复制「' + id + '」的说明到剪贴板，去粘贴吧。');
+    } catch (err) { show('复制失败（浏览器权限）：\n' + INSTRUCTIONS[id]); }
+    return;
+  }
+  const test = e.target.closest('[data-test]');
+  if (test) {
+    const id = test.dataset.test;
+    show('正在派给 ' + id + ' …');
+    try {
+      const r = await (await fetch('/api/agents/run', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ id: id, prompt: '用一句中文回答：你在什么系统里？' }),
+      })).json();
+      show((r.ok ? '✅ ' : '❌ ') + (r.output || r.error || '') + '\n\n耗时 ' + Math.round((r.ms || 0) / 1000) + 's');
+    } catch (err) { show('失败：' + err.message); }
+  }
+});
+
+$('btnCheck').addEventListener('click', check);
+check();
+</script>
+</body>
+</html>

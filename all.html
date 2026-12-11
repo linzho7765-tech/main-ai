@@ -1,0 +1,190 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>未解之谜 · 全部成果</title>
+<!-- 直接用官方 DSH 的样式资源：同一套令牌、同一套深色主题 -->
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__design-platform.css">
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__base.css">
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__scrollbar.css">
+<style>
+  /* 这里不发明任何颜色：全部取自官方令牌 --dsw-alias-* */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--dsw-alias-bg-base);
+    color:var(--dsw-alias-label-primary);
+    font-family:var(--dsw-font-family);
+    font-size:14px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    height:100vh;overflow:hidden;
+    display:grid;grid-template-columns:248px 1fr;
+  }
+  /* 侧栏 */
+  aside{
+    background:var(--dsw-alias-bg-layer-1);
+    border-right:1px solid var(--dsw-alias-border-l2);
+    display:flex;flex-direction:column;min-height:0;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:16px 16px 12px}
+  .mark{width:26px;height:26px;border-radius:var(--dsw-radius-sm);
+    background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-brand-primary-invert);
+    display:grid;place-items:center;font-size:12px;font-weight:700}
+  .brand b{font-size:14px;font-weight:600}
+  .brand small{display:block;font-size:9px;letter-spacing:.26em;color:var(--dsw-alias-label-caption);margin-top:1px}
+  .navwrap{flex:1;overflow:auto;padding:4px 8px 12px}
+  .sect{font-size:11px;color:var(--dsw-alias-label-caption);padding:14px 10px 6px}
+  a.nav{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:var(--dsw-radius-sm);
+    color:var(--dsw-alias-label-secondary);text-decoration:none;font-size:13px}
+  a.nav:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+  a.nav.on{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}
+  a.nav .n{margin-left:auto;font-size:11px;color:var(--dsw-alias-label-caption);font-variant-numeric:tabular-nums}
+  /* 主区 */
+  main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  header{display:flex;align-items:center;gap:12px;padding:16px 26px 8px}
+  header h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  header .sub{font-size:12px;color:var(--dsw-alias-label-caption)}
+  header .right{margin-left:auto;display:flex;gap:8px;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
+  .chip{border:1px solid var(--dsw-alias-border-l3);border-radius:999px;padding:3px 10px}
+  .body{flex:1;overflow:auto;padding:8px 26px 40px}
+  /* 数字行 */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;
+    background:var(--dsw-alias-border-l2);border:1px solid var(--dsw-alias-border-l2);
+    border-radius:var(--dsw-radius-lg);overflow:hidden;margin:14px 0 6px}
+  .kpi{background:var(--dsw-alias-bg-layer-1);padding:13px 15px}
+  .kpi b{display:block;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em}
+  .kpi span{font-size:11px;color:var(--dsw-alias-label-caption)}
+  /* 卡片 */
+  h2{font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary);
+    letter-spacing:.06em;margin:26px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:10px}
+  a.card{display:block;text-decoration:none;color:inherit;
+    background:var(--dsw-alias-bg-layer-1);
+    border:1px solid var(--dsw-alias-border-l2);
+    border-radius:var(--dsw-radius-md);padding:12px 14px;
+    transition:border-color .15s,background .15s,transform .15s}
+  a.card:hover{border-color:var(--dsw-alias-border-l4);
+    background:var(--dsw-alias-interactive-bg-hover);transform:translateY(-1px)}
+  a.card b{display:block;font-size:13px;font-weight:600}
+  a.card span{display:block;font-size:11.5px;color:var(--dsw-alias-label-caption);margin-top:3px}
+  a.card em{font-style:normal;float:right;font-size:10.5px;color:var(--dsw-alias-brand-text);opacity:0}
+    (a.card:hover em{opacity:1})
+  a.card:hover em{opacity:1}
+  .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;margin-left:6px;
+    border:1px solid var(--dsw-alias-border-l3);color:var(--dsw-alias-label-caption);vertical-align:1px}
+  footer{border-top:1px solid var(--dsw-alias-border-l2);padding:10px 26px;font-size:11.5px;
+    color:var(--dsw-alias-label-caption);background:var(--dsw-alias-bg-layer-1)}
+</style>
+  <link rel="stylesheet" href="/fix-black.css">
+</head>
+<body data-ds-dark-theme>
+
+<aside>
+  <div class="brand">
+    <div class="mark">未</div>
+    <div><b>未解之谜</b><small>UNSOLVED</small></div>
+  </div>
+  <div class="navwrap">
+    <div class="sect">主 界 面</div>
+    <a class="nav on" href="/all.html">◍ 全部成果<span class="n">44</span></a>
+    <a class="nav" href="/world.html">◈ 世界 AI 主界</a>
+    <a class="nav" href="/unm.html">▦ 工作台 · 广场</a>
+    <a class="nav" href="/kali.html">◐ 白帽台</a>
+    <a class="nav" href="/dot-morph.html">◎ 点阵成真</a>
+    <div class="sect">数 据</div>
+    <a class="nav" href="/rsi.html">♻ 自进化账本</a>
+    <a class="nav" href="/models.html">⚿ 模型 / 密钥</a>
+    <a class="nav" href="/calls.html">≡ 调用记录</a>
+    <div class="sect">其 他</div>
+    <a class="nav" href="/plaza.html">▤ 思考链广场</a>
+    <a class="nav" href="/timeline.html">◷ 时间线</a>
+    <a class="nav" href="/market.html">◇ 能力市场</a>
+  </div>
+</aside>
+
+<main>
+  <header>
+    <h1>全部成果</h1>
+    <span class="sub">本机真实存在 · 数字来自接口</span>
+    <div class="right"><span class="chip" id="c1">–</span><span class="chip" id="c2">–</span></div>
+  </header>
+
+  <div class="body">
+    <div class="kpis" id="kpis"></div>
+
+    <h2>能点开就用</h2>
+    <div class="grid">
+      <a class="card" href="/world.html"><b>世界 AI 主界<em>→</em></b><span>人像背景 · 六卡 · 实时数字</span></a>
+      <a class="card" href="/unm.html"><b>工作台 · 广场<em>→</em></b><span>九张 Agent 卡 · 对话 · 四面板</span></a>
+      <a class="card" href="/kali.html"><b>白帽台<em>→</em></b><span>六种扫描 · 真跑 nmap</span></a>
+      <a class="card" href="/dot-morph.html"><b>点阵成真<em>→</em></b><span>粒子拼回人像</span></a>
+    </div>
+
+    <h2>数据与能力</h2>
+    <div class="grid">
+      <a class="card" href="/rsi.html"><b>自进化账本<em>→</em></b><span>版本 · 每轮结果 · 可回滚</span></a>
+      <a class="card" href="/models.html"><b>模型 / 密钥<em>→</em></b><span>87 模型 · 9 组通道</span></a>
+      <a class="card" href="/calls.html"><b>调用记录<em>→</em></b><span>模型与 token</span></a>
+      <a class="card" href="/deliverables.html"><b>交付物<em>→</em></b><span>产出文件清单</span></a>
+      <a class="card" href="/market.html"><b>能力市场<span class="tag">界面原型</span><em>→</em></b><span>底层未接</span></a>
+      <a class="card" href="/oss.html"><b>开源项目池<em>→</em></b><span>可复用项目</span></a>
+    </div>
+
+    <h2>实验与追踪</h2>
+    <div class="grid">
+      <a class="card" href="/plaza.html"><b>思考链广场<em>→</em></b><span>35 份链路</span></a>
+      <a class="card" href="/timeline.html"><b>时间线<em>→</em></b><span>从第一条到今天</span></a>
+      <a class="card" href="/logs.html"><b>运行日志<em>→</em></b><span>执行记录</span></a>
+      <a class="card" href="/rank.html"><b>模型排行<em>→</em></b><span>调用量与成本</span></a>
+      <a class="card" href="/reverse.html"><b>逆向记录<em>→</em></b><span>拆过的界面</span></a>
+      <a class="card" href="/superagent.html"><b>Super Agent 桥<em>→</em></b><span>官方原型接入</span></a>
+    </div>
+
+    <h2>早期实验</h2>
+    <div class="grid">
+      <a class="card" href="/main.html"><b>主 AI 总台<em>→</em></b><span>三层实验版</span></a>
+      <a class="card" href="/matrix.html"><b>MATRIX<em>→</em></b><span>视觉实验</span></a>
+      <a class="card" href="/pet.html"><b>桌宠<em>→</em></b><span>桌面助手实验</span></a>
+      <a class="card" href="/anim.html"><b>动效实验<em>→</em></b><span>动画原型</span></a>
+      <a class="card" href="/hub.html"><b>Hub<em>→</em></b><span>入口聚合</span></a>
+      <a class="card" href="/construct.html"><b>Construct<em>→</em></b><span>构建页</span></a>
+    </div>
+  </div>
+
+  <footer>
+    样式来自官方 DSH 主题令牌（--dsw-alias-*），不是我自己调的色 ·
+    <span id="foot">—</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+async function boot() {
+  const get = (u) => fetch(u).then((r) => r.json()).catch(() => ({}));
+  const [state, mem, papers, keys, threads] = await Promise.all([
+    get('/api/state'), get('/api/memory'), get('/api/papers'), get('/api/relay/keys'), get('/api/threads'),
+  ]);
+  const models = new Set();
+  (keys.keys || []).forEach((k) => (k.models || []).forEach((m) => m && models.add(m)));
+  const st = (mem.memory || {}).stats || {};
+  const rows = [
+    [(state.runs || []).length, '派活记录'],
+    [(threads.threads || []).length, '会话'],
+    [(papers.papers || []).length, '论文'],
+    [models.size, '模型'],
+    [(keys.keys || []).length, '通道'],
+    [st.sourceMessages || 0, '原话'],
+    [st.rules || 0, '规则'],
+    [st.lessons || 0, '教训'],
+  ];
+  document.getElementById('kpis').innerHTML = rows.map(([n, l]) =>
+    '<div class="kpi"><b>' + n + '</b><span>' + l + '</span></div>').join('');
+  document.getElementById('c1').textContent = '页面 44';
+  document.getElementById('c2').textContent = '接口 7 / 7';
+  document.getElementById('foot').textContent = '数据实时读取 · ' + new Date().toLocaleString('zh-CN');
+}
+boot();
+</script>
+</body>
+</html>

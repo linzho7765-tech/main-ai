@@ -1,0 +1,146 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>密钥管理 · 未解之谜</title>
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__design-platform.css">
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__base.css">
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__scrollbar.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);
+    font-family:var(--dsw-font-family);font-size:14px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;height:100vh;overflow:hidden;
+    display:grid;grid-template-columns:224px 1fr}
+  aside{background:var(--dsw-alias-bg-layer-1);border-right:1px solid var(--dsw-alias-border-l2);
+    display:flex;flex-direction:column;padding:14px 10px;gap:3px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--dsw-alias-brand-primary);
+    color:var(--dsw-alias-brand-primary-invert);display:grid;place-items:center;font-size:12px;font-weight:700}
+  .brand b{font-size:13.5px}.brand small{display:block;font-size:9px;letter-spacing:.24em;color:var(--dsw-alias-label-caption)}
+  a.nav{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:var(--dsw-radius-sm);
+    color:var(--dsw-alias-label-secondary);text-decoration:none;font-size:13px}
+  a.nav:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
+  a.nav.on{background:var(--dsw-alias-interactive-bg-active);color:var(--dsw-alias-label-primary)}
+  main{overflow:auto;padding:22px 34px 50px}
+  .back{font-size:12px;color:var(--dsw-alias-label-caption);text-decoration:none;display:inline-block;margin-bottom:10px}
+  .back:hover{color:var(--dsw-alias-label-primary)}
+  h1{font-size:24px;font-weight:600;letter-spacing:-.01em}
+  .sub{font-size:12.5px;color:var(--dsw-alias-label-secondary);margin-top:6px}
+  .card{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);
+    border-radius:var(--dsw-radius-lg);padding:18px 20px;margin-top:16px}
+  .onekey{display:flex;flex-direction:column;gap:10px}
+  .okt{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
+  .okd{font-size:12.5px;color:var(--dsw-alias-label-secondary)}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .btn{border:1px solid rgba(120,160,255,.45);background:#2f6bff;
+    color:#ffffff;border-radius:var(--dsw-radius-sm);
+    padding:8px 15px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+  .btn:hover{filter:brightness(1.06)}
+  .ghost{background:transparent;color:var(--dsw-alias-label-secondary);border-color:var(--dsw-alias-border-l3)}
+  .ghost:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l4)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  .kpi{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);
+    border-radius:var(--dsw-radius-lg);padding:16px 20px}
+  .kpi .lb{font-size:12.5px;color:var(--dsw-alias-label-secondary)}
+  .kpi .v{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:6px;letter-spacing:-.02em}
+  .kpi .h{font-size:11.5px;color:var(--dsw-alias-label-caption);margin-top:2px}
+  h2{font-size:14px;font-weight:600;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:left;font-weight:500;color:var(--dsw-alias-label-caption);font-size:11.5px;
+    padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l2)}
+  td{padding:10px;border-bottom:1px solid var(--dsw-alias-border-l2);vertical-align:middle}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--dsw-alias-brand-text)}
+  .mask{color:var(--dsw-alias-label-secondary)}
+  .pill{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:999px;
+    border:1px solid var(--dsw-alias-border-l3);color:var(--dsw-alias-label-caption)}
+  .cp{font-size:11.5px;border:1px solid var(--dsw-alias-border-l3);background:transparent;
+    color:var(--dsw-alias-label-secondary);border-radius:var(--dsw-radius-xs);padding:3px 9px;cursor:pointer}
+  .cp:hover{color:var(--dsw-alias-brand-text);border-color:var(--dsw-alias-brand-primary)}
+  .note{font-size:11.5px;color:var(--dsw-alias-label-caption);margin-top:10px;line-height:1.8}
+</style>
+  <link rel="stylesheet" href="/fix-black.css">
+</head>
+<body data-ds-dark-theme>
+
+<aside>
+  <div class="brand"><div class="mark">未</div><div><b>未解之谜</b><small>UNSOLVED</small></div></div>
+  <a class="nav" href="/all.html">▦ 全部成果</a>
+  <a class="nav" href="/world.html">◈ 主场</a>
+  <a class="nav" href="/market.html">◇ 能力市场</a>
+  <a class="nav" href="/connect.html">⚯ 连接器</a>
+  <a class="nav on" href="/keys.html">⚿ 密钥管理</a>
+  <a class="nav" href="/kali.html">⚔ 白帽台</a>
+</aside>
+
+<main>
+  <a class="back" href="/all.html">← 返回</a>
+  <h1>密钥管理</h1>
+  <div class="sub">创建长效密钥并设置额度，供脚本与外部程序调用平台能力</div>
+
+  <div class="card onekey">
+    <div class="okt">🔑 未解之谜 Key（OneKey）</div>
+    <div class="okd">一把 Key 调用所有模型与数据接口。可在第三方客户端里配合 base_url 使用。</div>
+    <div class="row">
+      <button class="btn" id="create">＋ 创建一个 Key</button>
+      <button class="btn ghost" id="copyBase">复制 base_url</button>
+      <span class="pill" id="baseTag">base_url: –</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lb">当前密钥</div><div class="v" id="kAll">–</div><div class="h">已配置的通道</div></div>
+    <div class="kpi"><div class="lb">可用密钥</div><div class="v" id="kLive">–</div><div class="h">带 Key 且能取模型列表</div></div>
+  </div>
+
+  <h2>通道列表 <span class="pill" id="kCount">–</span></h2>
+  <table>
+    <thead><tr><th style="width:22%">通道</th><th style="width:26%">base_url</th><th style="width:12%">密钥</th>
+      <th style="width:10%">模型数</th><th style="width:14%">默认模型</th><th>操作</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="note">
+    密钥只在本机 <code>data/relay-keys.json</code>，页面只显示尾号 · 不进仓库 · 不写进录屏。<br>
+    新建 Key 需要后端接口（现在是占位按钮）。
+  </div>
+</main>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const mask = (k) => (k ? '••••••' + String(k).slice(-4) : '（未填）');
+
+async function boot() {
+  const j = await (await fetch('/api/relay/keys')).json();
+  const keys = j.keys || [];
+  const base = keys[0] ? keys[0].baseUrl : '–';
+  $('baseTag').textContent = 'base_url: ' + base;
+  $('copyBase').onclick = async () => {
+    try { await navigator.clipboard.writeText(base); $('copyBase').textContent = '已复制'; }
+    catch (e) { $('copyBase').textContent = base; }
+  };
+  $('kAll').textContent = keys.length;
+  $('kLive').textContent = keys.filter((k) => k.keyTail || k.apiKey).length;
+  $('kCount').textContent = keys.length + ' 组';
+  $('rows').innerHTML = keys.map((k) => {
+    const models = (k.models || []).length;
+    return '<tr>' +
+      '<td>' + (k.name || k.id) + '</td>' +
+      '<td><code>' + (k.baseUrl || '–') + '</code></td>' +
+      '<td class="mask">' + (k.keyTail ? '••••••' + k.keyTail : '（未填）') + '</td>' +
+      '<td>' + models + '</td>' +
+      '<td class="mask">' + (k.model || '–') + '</td>' +
+      '<td><button class="cp" data-b="' + (k.baseUrl || '') + '">复制地址</button></td>' +
+      '</tr>';
+  }).join('');
+  document.querySelectorAll('.cp').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(b.dataset.b); b.textContent = '已复制'; } catch (e) {}
+  });
+  $('create').onclick = () => alert('创建 Key 需要后端写入接口，这一步还没做。\n现在用的是本机已有的 ' + keys.length + ' 组密钥。');
+}
+boot();
+</script>
+</body>
+</html>

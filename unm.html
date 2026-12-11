@@ -1,0 +1,452 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未解之谜</title>
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__design-platform.css">
+<link rel="stylesheet" href="/dshsrc/dsh-client-ui-theme__scrollbar.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--dsw-alias-bg-base,#0c0d0f);color:var(--dsw-alias-label-primary,#ececec);
+    font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei UI",sans-serif;
+    display:grid;grid-template-columns:236px 1fr;height:100vh;overflow:hidden}
+  /* 左栏 */
+  aside{background:rgba(0,0,0,.18);border-right:1px solid rgba(128,128,128,.18);display:flex;flex-direction:column;min-height:0}
+  .brand{display:flex;align-items:center;gap:9px;padding:14px 16px 10px}
+  .brand .lg{width:22px;height:22px;border-radius:6px;background:linear-gradient(140deg,#fff,#8e94a0);display:grid;place-items:center;color:#111;font-weight:700;font-size:11px}
+  .brand .nm{font-size:14px;font-weight:600;letter-spacing:.01em}
+  .brand .nm span{display:block;font-size:8.5px;letter-spacing:.28em;opacity:.45;margin-top:2px}
+  .newbtn{margin:4px 12px 10px;border:1px solid rgba(128,128,128,.28);background:rgba(255,255,255,.06);
+    color:inherit;border-radius:9px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+  .newbtn:hover{background:rgba(255,255,255,.12)}
+  nav{padding:0 8px;display:flex;flex-direction:column;gap:2px}
+  .nav{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:8px;font-size:13.5px;
+    color:var(--dsw-alias-label-secondary,#c9c9c9);cursor:pointer;border:none;background:transparent;
+    font-family:inherit;text-align:left;width:100%}
+  .nav:hover{background:rgba(255,255,255,.08);color:#fff}
+  .nav.on{background:rgba(255,255,255,.14);color:#fff}
+  .nav i{font-style:normal;width:16px;text-align:center;opacity:.75;font-size:12.5px}
+  .nav .c{margin-left:auto;font-size:10.5px;opacity:.5}
+  .sect{padding:14px 16px 5px;font-size:10px;letter-spacing:.14em;opacity:.45}
+  .list{flex:1;overflow-y:auto;padding:0 8px 10px;min-height:0}
+  .item{padding:7px 10px;border-radius:7px;font-size:12.5px;color:#b9b9b9;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item:hover{background:rgba(255,255,255,.08);color:#fff}
+  .item.on{background:rgba(255,255,255,.14);color:#fff}
+  .foot{padding:9px 14px;border-top:1px solid rgba(128,128,128,.18);font-size:11px;opacity:.5;display:flex;justify-content:space-between}
+
+  /* 主区 */
+  main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  header{display:flex;align-items:center;gap:10px;padding:12px 22px 9px;border-bottom:1px solid rgba(128,128,128,.18);font-size:13px}
+  header b{font-size:14.5px;font-weight:600}
+  header .st{font-size:11px;opacity:.55}
+  header .right{margin-left:auto;display:flex;gap:14px;font-size:11px;opacity:.6}
+  .pane{flex:1;display:none;flex-direction:column;min-height:0;overflow:auto}
+  .pane.on{display:flex}
+  /* 对话 */
+  .chat{padding:18px 22px;min-height:0;overflow:auto;flex:1}
+  .msg{max-width:88%;margin-bottom:14px;font-size:13.5px;line-height:1.85;white-space:pre-wrap}
+  .msg.me{margin-left:auto;background:rgba(255,255,255,.10);border:1px solid rgba(128,128,128,.22);
+    border-radius:12px 12px 3px 12px;padding:11px 14px}
+  .msg.ai{background:rgba(0,0,0,.22);border:1px solid rgba(128,128,128,.16);border-radius:12px 12px 12px 3px;padding:11px 14px}
+  .step{border:1px solid rgba(128,128,128,.18);border-radius:9px;background:rgba(0,0,0,.14);margin:0 0 12px;max-width:88%}
+  .step .h{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:11.5px;cursor:pointer;opacity:.85}
+  .step .b{display:none;padding:2px 12px 9px;border-top:1px solid rgba(128,128,128,.14);
+    font:11px/1.8 ui-monospace,Consolas,monospace}
+  .step.open .b{display:block}
+  .step .r{display:flex;gap:8px;margin-bottom:2px}
+  .step .r i{font-style:normal;flex:0 0 60px;opacity:.45}
+  .composer{border-top:1px solid rgba(128,128,128,.18);padding:10px 18px 13px}
+  .box{border:1px solid rgba(128,128,128,.28);background:rgba(255,255,255,.04);border-radius:14px;padding:10px 12px}
+  .box:focus-within{border-color:rgba(160,160,160,.5)}
+  textarea{width:100%;min-height:46px;max-height:150px;resize:none;border:none;background:transparent;
+    color:inherit;font:inherit;font-size:14px;outline:none}
+  .bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px}
+  .ghost{border:1px solid rgba(128,128,128,.28);background:transparent;color:inherit;border-radius:999px;
+    padding:5px 11px;font:inherit;font-size:12px;cursor:pointer}
+  .ghost:hover{background:rgba(255,255,255,.10)}
+  .bar .sp{flex:1}
+  .send{width:34px;height:34px;border-radius:50%;border:none;background:#ececec;color:#111;font-size:15px;cursor:pointer}
+  .send:disabled{opacity:.4}
+  /* 面板 */
+  .panel{padding:18px 22px}
+  .panel h2{font-size:14px;margin-bottom:10px}
+  .kv{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.14)}
+  .kv b{font-weight:500;opacity:.85}
+  .card{border:1px solid rgba(128,128,128,.18);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:rgba(0,0,0,.16)}
+  .card h3{font-size:12.5px;margin-bottom:7px}
+  .list-row{font-size:12px;line-height:1.85;opacity:.85}
+  pre{white-space:pre-wrap;font:11.5px/1.8 ui-monospace,Consolas,monospace;opacity:.9}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">
+    <div class="lg">未</div>
+    <div class="nm">未解之谜<span>UNSOLVED</span></div>
+  </div>
+  <button class="newbtn" id="btnNew">＋ 新对话</button>
+  <nav>
+    <button class="nav on" data-v="square"><i>▦</i>Agent 广场<span class="c" id="cAgents">–</span></button>
+    <button class="nav" data-v="chat"><i>◍</i>主 AI<span class="c" id="cRuns">–</span></button>
+    <button class="nav" data-v="self"><i>◐</i>个体 AI<span class="c" id="cRules">–</span></button>
+    <button class="nav" data-v="world"><i>◈</i>世界 AI<span class="c" id="cModels">–</span></button>
+    <button class="nav" data-v="papers"><i>◎</i>论文雷达<span class="c" id="cPapers">–</span></button>
+    <button class="nav" data-v="rsi"><i>♻</i>自进化<span class="c" id="cLoop">–</span></button>
+    <button class="nav" data-v="models"><i>⚿</i>密钥 / 模型<span class="c" id="cKeys">–</span></button>
+  </nav>
+  <div class="sect">会话</div>
+  <div class="list" id="threads"></div>
+  <div class="foot"><span id="fRuns">–</span><span id="fCalls">–</span></div>
+</aside>
+
+<main>
+  <header>
+    <b id="hTitle">主 AI</b>
+    <span class="st" id="hState">就绪</span>
+    <div class="right"><span id="hModel">–</span><span id="hTok">0+0</span></div>
+  </header>
+
+  <!-- Agent 广场 -->
+  <section class="pane on" id="p-square">
+    <div class="panel">
+      <h2>我的常用 Agent</h2>
+      <div id="squareGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px"></div>
+      <h2 style="margin-top:22px">能力底座</h2>
+      <div id="squareStats"></div>
+    </div>
+  </section>
+
+  <!-- 主 AI 对话 -->
+  <section class="pane" id="p-chat">
+    <div class="chat" id="chat"></div>
+    <div class="composer">
+      <div class="box">
+        <textarea id="q" placeholder="对主 AI 说你要的效果…（Enter 发送）"></textarea>
+        <div class="bar">
+          <button class="ghost" id="perm">完全权限</button>
+          <button class="ghost" id="rewind">↺ 回退</button>
+          <span class="sp"></span>
+          <button class="send" id="send">↑</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 个体 AI -->
+  <section class="pane" id="p-self">
+    <div class="panel">
+      <h2>个体 AI · 记忆</h2>
+      <div class="card"><h3>画像</h3><pre id="selfProfile">读取中…</pre></div>
+      <div class="card"><h3>必须做到</h3><div class="list-row" id="selfMust"></div></div>
+      <div class="card"><h3>明确不许</h3><div class="list-row" id="selfNever"></div></div>
+      <div class="card"><h3>教训</h3><div class="list-row" id="selfLessons"></div></div>
+      <div class="card"><h3>规模</h3><div class="kv"><span>原话</span><b id="stSrc">–</b></div>
+        <div class="kv"><span>规则</span><b id="stRules">–</b></div>
+        <div class="kv"><span>教训</span><b id="stLess">–</b></div></div>
+    </div>
+  </section>
+
+  <!-- 世界 AI -->
+  <section class="pane" id="p-world">
+    <div class="panel">
+      <h2>世界 AI · 检索与能力</h2>
+      <div class="card"><h3>检索链（每次派活自动跑）</h3>
+        <div class="list-row">① 外网搜索（DuckDuckGo）<br>② 国内搜索（Bing 中国）<br>③ GitHub 能力市场（池 + 真实 API）<br>④ 本地 RAG（思考链/论文/会话/索引）</div></div>
+      <div class="card"><h3>实时</h3><div class="kv"><span>可调模型</span><b id="wModels">–</b></div>
+        <div class="kv"><span>GitHub 池</span><b id="wOss">–</b></div>
+        <div class="kv"><span>论文库</span><b id="wPapers">–</b></div>
+        <div class="kv"><span>派活次数</span><b id="wRuns">–</b></div></div>
+    </div>
+  </section>
+
+  <!-- 论文雷达 -->
+  <section class="pane" id="p-papers">
+    <div class="panel">
+      <h2>论文雷达</h2>
+      <button class="ghost" id="scanPapers">立刻扫描 arXiv</button>
+      <div id="paperList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 自进化 -->
+  <section class="pane" id="p-rsi">
+    <div class="panel">
+      <h2>自进化 · RSI</h2>
+      <button class="ghost" id="runRsi">立刻跑一次</button>
+      <div id="rsiList" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 密钥 / 模型 -->
+  <section class="pane" id="p-models">
+    <div class="panel">
+      <h2>密钥 / 模型</h2>
+      <div id="keyList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const API = '';
+const chat = $('chat');
+let CUR = localStorage.getItem('unm-thread') || '', busy = false, ctrl = null;
+
+const api = (r, b) => fetch(API + r, b === undefined ? {} : {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b)
+}).then((x) => x.json());
+
+/* 导航 */
+const TITLES = { square: 'Agent 广场', chat: '主 AI', self: '个体 AI', world: '世界 AI', papers: '论文雷达', rsi: '自进化', models: '密钥 / 模型' };
+
+/* ===== Agent 广场：每个卡片都接到真接口 ===== */
+const AGENTS = [
+  { icon: '◍', name: '主 AI 派活', desc: '一句话 → 拆解 → 并行执行 → 交付', go: 'chat', preset: '' },
+  { icon: '◐', name: '个体 AI 记忆', desc: '画像 / 规矩 / 教训，实时同步', go: 'self' },
+  { icon: '◈', name: '世界 AI 检索', desc: '外网 + 国内 + GitHub + 本地 RAG', go: 'world' },
+  { icon: '◎', name: '论文雷达', desc: 'arXiv 前沿架构，每天自动扫', go: 'papers' },
+  { icon: '♻', name: '自进化', desc: '自评 → 改自己 → 校验 → 回滚', go: 'rsi' },
+  { icon: '⚿', name: '模型 / 图像', desc: '中转站 87 个模型，含图像视频', go: 'models' },
+  { icon: '▤', name: '知识库检索', desc: '思考链 / 论文 / 会话 / 索引', go: 'chat', preset: '在我的知识库里检索：' },
+  { icon: '✎', name: '文档 / PPT', desc: '写文件、生成文稿、导出', go: 'chat', preset: '帮我做一份文档：' },
+  { icon: '▣', name: '海报 / 配图', desc: '调图像模型出图', go: 'chat', preset: '用图像模型生成一张海报：' }
+];
+
+function renderSquare() {
+  $('squareGrid').innerHTML = AGENTS.map((a, i) => `
+    <button class="agentCard" data-i="${i}" style="text-align:left;border:1px solid rgba(128,128,128,.20);border-radius:12px;background:rgba(0,0,0,.10);padding:13px 14px;cursor:pointer;color:inherit;font-family:inherit">
+      <div style="font-size:17px;opacity:.85">${a.icon}</div>
+      <div style="font-size:13.5px;font-weight:600;margin-top:6px">${a.name}</div>
+      <div style="font-size:11.5px;opacity:.6;margin-top:3px;line-height:1.55">${a.desc}</div>
+    </button>`).join('');
+  $('cAgents').textContent = AGENTS.length;
+  document.querySelectorAll('.agentCard').forEach((el) => el.onclick = () => {
+    const a = AGENTS[Number(el.dataset.i)];
+    const nav = document.querySelector(`.nav[data-v="${a.go}"]`);
+    if (nav) nav.click();
+    if (a.preset) { $('q').value = a.preset; $('q').focus(); }
+  });
+}
+
+document.querySelectorAll('.nav').forEach((n) => n.onclick = () => {
+  document.querySelectorAll('.nav').forEach((x) => x.classList.remove('on'));
+  n.classList.add('on');
+  const v = n.dataset.v;
+  document.querySelectorAll('.pane').forEach((p) => p.classList.remove('on'));
+  $('p-' + v).classList.add('on');
+  $('hTitle').textContent = TITLES[v] || v;
+  if (v === 'square') { renderSquare(); loadSquareStats(); }
+  if (v === 'self') loadSelf();
+  if (v === 'world') loadWorld();
+  if (v === 'papers') loadPapers();
+  if (v === 'rsi') loadRsi();
+  if (v === 'models') loadKeys();
+});
+
+/* 对话 */
+function addMsg(role, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + (role === 'user' ? 'me' : 'ai');
+  d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+function newStep(title) {
+  const d = document.createElement('div');
+  d.className = 'step open';
+  d.innerHTML = '<div class="h"><span>▾</span><span class="t"></span><span class="sec" style="margin-left:auto;opacity:.5"></span></div><div class="b"></div>';
+  d.querySelector('.t').textContent = title;
+  d.querySelector('.h').onclick = () => d.classList.toggle('open');
+  const t0 = Date.now();
+  const timer = setInterval(() => { const s = d.querySelector('.sec'); if (s) s.textContent = ((Date.now() - t0) / 1000).toFixed(1) + 's'; }, 100);
+  d.done = () => clearInterval(timer);
+  d.push = (k, v, o) => {
+    const r = document.createElement('div');
+    r.className = 'r';
+    r.innerHTML = '<i></i><span></span>';
+    r.querySelector('i').textContent = k;
+    r.querySelector('span').textContent = v;
+    if (o) r.style.color = o;
+    d.querySelector('.b').appendChild(r);
+    chat.scrollTop = chat.scrollHeight;
+  };
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+async function send() {
+  const text = $('q').value.trim();
+  if (!text || busy) return;
+  $('q').value = '';
+  addMsg('user', text);
+  persist('user', text);
+  busy = true; $('send').disabled = true; $('hState').textContent = '运行中…';
+  const step = newStep('主 AI 正在执行');
+  let final = '';
+  try {
+    ctrl = new AbortController();
+    const res = await fetch(API + '/api/agent/run', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ instruction: text, mode: 'orchestrate' }), signal: ctrl.signal,
+    });
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+    const on = (ev) => {
+      if (ev.type === 'layer') step.push('【' + ev.layer + '】', ev.detail);
+      else if (ev.type === 'presearch' && ev.query) step.push('检索', (ev.stage === 'web' ? '外网' : ev.stage === 'domestic' ? '国内' : ev.stage === 'local_rag' ? '本地 RAG' : 'GitHub 能力市场') + ' · ' + ev.query);
+      else if (ev.type === 'plan') (ev.tasks || []).forEach((t) => step.push('计划', (t.role || '') + ' → ' + (t.deliverable || '')));
+      else if (ev.type === 'worker_model') step.push('派给', ev.label);
+      else if (ev.type === 'worker_tool') step.push('工具', ev.name);
+      else if (ev.type === 'worker_done') step.push(ev.ok ? '完成' : '失败', 'w' + ev.id + ((ev.files || []).length ? ' · ' + ev.files.join(',') : ''));
+      else if (ev.type === 'evidence') step.push('证据', '工具 ' + ((ev.tools || []).join('，') || '无') + ' · 文件 ' + ((ev.files || []).join('，') || '无'));
+      else if (ev.type === 'final') final = ev.text || '';
+      else if (ev.type === 'error') step.push('错误', ev.message, '#ff9a9a');
+    };
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const l of lines) { if (!l.startsWith('data:')) continue; try { on(JSON.parse(l.slice(5).trim())); } catch (e) {} }
+    }
+  } catch (e) { step.push('中断', e.message, '#ff9a9a'); }
+  step.done();
+  busy = false; $('send').disabled = false; $('hState').textContent = '就绪';
+  if (final) { addMsg('ai', final); persist('ai', final); } else addMsg('ai', '（没有返回内容，展开上面的执行过程看卡在哪）');
+  loadStats();
+}
+$('send').onclick = send;
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+$('perm').onclick = () => { const b = $('perm'); b.textContent = b.textContent.includes('完全') ? '标准权限' : '完全权限'; };
+$('rewind').onclick = () => { const m = chat.querySelectorAll('.msg.me'); if (m.length) { $('q').value = m[m.length - 1].textContent; } };
+
+/* 会话 */
+function persist(role, text) { if (CUR) api('/api/threads/append', { id: CUR, role, text }).then(loadThreads); }
+async function loadThreads() {
+  const d = await api('/api/threads');
+  const list = d.threads || [];
+  $('threads').innerHTML = list.slice(0, 12).map((t) =>
+    '<div class="item ' + (t.id === CUR ? 'on' : '') + '" data-id="' + t.id + '">' + String(t.title || '新对话').slice(0, 16) + '</div>').join('');
+  $('threads').querySelectorAll('[data-id]').forEach((e) => e.onclick = () => openThread(e.dataset.id));
+}
+async function openThread(id) {
+  CUR = id; localStorage.setItem('unm-thread', id);
+  const d = await api('/api/threads/get?id=' + encodeURIComponent(id));
+  chat.innerHTML = '';
+  (d.thread && d.thread.messages || []).forEach((m) => addMsg(m.role === 'user' ? 'user' : 'ai', m.text));
+  loadThreads();
+}
+$('btnNew').onclick = async () => {
+  const d = await api('/api/threads/new', { title: '新对话' });
+  if (d.ok) { CUR = d.id; localStorage.setItem('unm-thread', d.id); chat.innerHTML = ''; addMsg('ai', '新对话。说要的效果。'); loadThreads(); }
+};
+
+/* 统计 */
+async function loadStats() {
+  try {
+    const st = await api('/api/state');
+    const runs = (st.runs || []).length;
+    $('cRuns').textContent = runs; $('fRuns').textContent = '派活 ' + runs; $('wRuns').textContent = runs;
+  } catch (e) {}
+  try {
+    const mc = await api('/api/model-calls');
+    const calls = mc.calls || [];
+    $('fCalls').textContent = '调用 ' + calls.length;
+    $('hModel').textContent = calls[0] ? '最近 ' + calls[0].model : '–';
+    $('hTok').textContent = calls[0] ? (calls[0].tokensIn || 0) + '+' + (calls[0].tokensOut || 0) : '0+0';
+  } catch (e) {}
+  try {
+    const m = await api('/api/memory');
+    const s = (m.memory || {}).stats || {};
+    $('cRules').textContent = (s.rules || 0); $('stSrc').textContent = (s.sourceMessages || 0) + ' 条';
+    $('stRules').textContent = (s.rules || 0) + ' 条'; $('stLess').textContent = (s.lessons || 0) + ' 条';
+  } catch (e) {}
+  try {
+    const k = await api('/api/relay/keys');
+    const set = new Set(); (k.keys || []).forEach((x) => (x.models || []).forEach((mm) => set.add(mm)));
+    $('cModels').textContent = set.size; $('wModels').textContent = set.size; $('cKeys').textContent = (k.keys || []).length + ' 组';
+  } catch (e) {}
+  try { const p = await api('/api/papers'); $('cPapers').textContent = (p.papers || []).length; $('wPapers').textContent = (p.papers || []).length; } catch (e) {}
+  try { const o = await (await fetch('/oss-pool.json')).json(); $('wOss').textContent = o.length; } catch (e) {}
+  try { const r = await api('/api/rsi/status'); $('cLoop').textContent = (r.loops || []).length; } catch (e) {}
+}
+
+/* 广场底部：能力底座计数 */
+async function loadSquareStats() {
+  const rows = [];
+  try { const m = await api('/api/memory'); const s = (m.memory || {}).stats || {};
+    rows.push(['个体记忆', (s.sourceMessages || 0) + ' 条原话 · ' + (s.rules || 0) + ' 条规则 · ' + (s.lessons || 0) + ' 条教训']); } catch (e) {}
+  try { const k = await api('/api/relay/keys'); const set = new Set(); (k.keys || []).forEach((x) => (x.models || []).forEach((y) => set.add(y)));
+    rows.push(['可调模型', set.size + ' 个 / ' + (k.keys || []).length + ' 组密钥']); } catch (e) {}
+  try { const p = await api('/api/papers'); rows.push(['论文库', (p.papers || []).length + ' 篇']); } catch (e) {}
+  try { const st = await api('/api/state'); rows.push(['派活记录', (st.runs || []).length + ' 次']); } catch (e) {}
+  try { const r = await api('/api/rsi/status'); rows.push(['自进化', 'v' + ((r.params || {}).version || '-') + ' · ' + (r.loops || []).length + ' 轮账本']); } catch (e) {}
+  $('squareStats').innerHTML = rows.map((x) => '<div class="kv"><span>' + x[0] + '</span><b>' + x[1] + '</b></div>').join('');
+}
+/* 个体 AI */
+async function loadSelf() {
+  const m = await api('/api/memory');
+  const mem = (m.memory || {});
+  const core = mem.coreMemory || {};
+  $('selfProfile').textContent = mem.profile || '（还没有画像）';
+  $('selfMust').innerHTML = (core.must || []).slice(0, 10).map((x) => '· ' + x).join('<br>') || '（空）';
+  $('selfNever').innerHTML = (core.never || []).slice(0, 10).map((x) => '· ' + x).join('<br>') || '（空）';
+  $('selfLessons').innerHTML = (mem.lessons || []).slice(0, 8).map((x) => '· ' + (x.text || x)).join('<br>') || '（空）';
+}
+/* 世界 AI */
+async function loadWorld() { loadStats(); }
+/* 论文 */
+async function loadPapers() {
+  const d = await api('/api/papers');
+  const list = (d.papers || []).slice(0, 30);
+  $('paperList').innerHTML = '<div class="kv"><span>库内</span><b>' + (d.papers || []).length + ' 篇</b></div>' +
+    list.map((p) => '<div class="card"><h3>' + (p.layers || []).join(' / ') + '</h3><div class="list-row">' + p.title +
+      '<br><span style="opacity:.55">' + p.id + ' · ' + (p.published || '').slice(0, 10) + '</span></div></div>').join('');
+}
+$('scanPapers').onclick = async () => {
+  $('scanPapers').disabled = true; $('scanPapers').textContent = '扫描中…';
+  const r = await api('/api/papers/scan', {});
+  $('scanPapers').textContent = '新增 ' + (r.found || 0) + ' 篇';
+  $('scanPapers').disabled = false;
+  loadPapers(); loadStats();
+};
+/* 自进化 */
+async function loadRsi() {
+  const d = await api('/api/rsi/status');
+  const loops = d.loops || [];
+  $('rsiList').innerHTML = '<div class="kv"><span>参数版本</span><b>v' + ((d.params || {}).version || '–') + '</b></div>' +
+    '<div class="kv"><span>下次</span><b>' + Math.round((d.nextInMs || 0) / 60000) + ' 分钟后</b></div>' +
+    loops.slice(0, 10).map((l) => '<div class="card"><h3>' + new Date(l.at).toLocaleString('zh-CN') + '</h3>' +
+      '<div class="list-row">' + (l.applied ? '已应用' : l.rolledBack ? '已回滚' : '未应用') + ' · 成功率 ' + l.successRate + '%<br>' +
+      ((l.log || []).join(' → ')) + '</div></div>').join('');
+}
+$('runRsi').onclick = async () => {
+  $('runRsi').disabled = true; $('runRsi').textContent = '跑…';
+  await api('/api/rsi/selfloop', {});
+  $('runRsi').textContent = '已完成'; $('runRsi').disabled = false;
+  loadRsi(); loadStats();
+};
+/* 密钥 */
+async function loadKeys() {
+  const k = await api('/api/relay/keys');
+  $('keyList').innerHTML = (k.keys || []).map((x) =>
+    '<div class="card"><h3>' + (x.name || x.id) + '</h3>' +
+    '<div class="kv"><span>模型</span><b>' + (x.model || '–') + '</b></div>' +
+    '<div class="kv"><span>模型数</span><b>' + ((x.models || []).length || '–') + '</b></div>' +
+    '<div class="kv"><span>地址</span><b>' + (x.baseUrl || '–') + '</b></div>' +
+    '<div class="kv"><span>密钥尾号</span><b>' + (x.keyTail || '未填') + '</b></div></div>').join('');
+}
+
+/* 启动 */
+(async function boot() {
+  renderSquare(); loadSquareStats();
+  loadStats(); setInterval(loadStats, 15000);
+  await loadThreads();
+  if (CUR) await openThread(CUR);
+  else if (!chat.children.length) addMsg('ai', '已就绪。这是你自己的 Harness：主 AI 派活、个体 AI 记忆、世界 AI 检索、论文雷达、自进化，全在这一个界面里。');
+})();
+</script>
+</body>
+</html>
