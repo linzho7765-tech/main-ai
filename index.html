@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>世界 AI · 主控台</title>
-<link rel="icon" type="image/png" href="/icon-unm.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-unm.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root{
@@ -172,7 +172,7 @@
 
 
 <div class="side">
-  <div class="brand"><span class="mk"><img src="/icon-unm.png" alt="未解之谜"></span><div><b>未解之谜</b><span>UNSOLVED · 未来科幻公司 · v0.1</span></div></div>
+  <div class="brand"><span class="mk"><img src="icon-unm.png" alt="未解之谜"></span><div><b>未解之谜</b><span>UNSOLVED · 未来科幻公司 · v0.1</span></div></div>
   <div class="nav" id="nav">
     <a class="on" data-v="home"><i>⌂</i>主页</a>
     <a data-v="world"><i>◈</i>主 AI · 调度架构</a>
@@ -215,17 +215,17 @@
       <div class="layer">
         <div class="lt"><span class="badge b-main">主 AI</span><span class="lr">调度 · 拆解 · 派活 · 验收</span></div>
         <div class="ln" id="L1">–</div><div class="ls">次派活</div>
-        <button class="btn primary" onclick="window.open('/world.html','_blank')">进入主 AI</button>
+        <button class="btn primary" onclick="window.open('world.html','_blank')">进入主 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-self">个体 AI</span><span class="lr">画像 · 规矩 · 教训</span></div>
         <div class="ln" id="L2">–</div><div class="ls">条规则</div>
-        <button class="btn" onclick="window.open('/unm.html','_blank')">进入个体 AI</button>
+        <button class="btn" onclick="window.open('unm.html','_blank')">进入个体 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-world">世界 AI</span><span class="lr">检索 · 工具 · 模型</span></div>
         <div class="ln" id="L3">–</div><div class="ls">个可用模型</div>
-        <button class="btn" onclick="window.open('/market.html','_blank')">进入世界 AI</button>
+        <button class="btn" onclick="window.open('market.html','_blank')">进入世界 AI</button>
       </div>
     </div>
     <div class="kpis">
@@ -256,7 +256,7 @@
         <h1>主 AI · 调度可视化</h1>
         <div class="sub">方向：<b>Super Agent</b> · 事件进来 → 工单 → 路由 → 并行执行 → 掐断重派 → 验收交付</div>
       </div>
-      <div class="right"><button class="btn" onclick="window.open('/superagent.html','_blank')">新窗口打开</button></div>
+      <div class="right"><button class="btn" onclick="window.open('superagent.html','_blank')">新窗口打开</button></div>
     </div>
 
     <div class="hero" style="background:#fff;border-left:3px solid var(--black)">
@@ -292,7 +292,7 @@
         <div class="fnode"><div class="fn">07 交付</div><div class="ft">产物 + 成本</div><div class="fd">文件、耗时、花了多少</div></div>
       </div>
     </div>
-    <iframe src="/superagent.html" title="调度架构" style="width:100%;height:1500px;border:0;border-radius:14px;background:#fff"></iframe>
+    <iframe src="superagent.html" title="调度架构" style="width:100%;height:1500px;border:0;border-radius:14px;background:#fff"></iframe>
   </section>
   <!-- 世界 AI · 汇总（只讲一句话，不重复内容） -->
   <section class="view" id="v-worldhub">
@@ -515,12 +515,12 @@ document.querySelectorAll('.card[data-go]').forEach((c) => c.onclick = () => {
 
 /* 数据 */
 const CAPS = [
-  ['主 AI 派活', '一句话 → 拆解 → 并行 → 交付', '/world.html'],
-  ['个体 AI 记忆', '画像 / 规矩 / 教训，注入系统提示', '/unm.html'],
-  ['世界 AI 检索', '外网 / 国内 / GitHub / 本地 RAG', '/market.html'],
-  ['白帽台 Kali', 'nmap / gobuster / nikto 接入', '/kali.html'],
+  ['主 AI 派活', '一句话 → 拆解 → 并行 → 交付', 'world.html'],
+  ['个体 AI 记忆', '画像 / 规矩 / 教训，注入系统提示', 'unm.html'],
+  ['世界 AI 检索', '外网 / 国内 / GitHub / 本地 RAG', 'market.html'],
+  ['白帽台 Kali', 'nmap / gobuster / nikto 接入', 'kali.html'],
   ['自进化 RSI', '自评 → 改自己 → 校验 → 回滚', '/rsi.html'],
-  ['密钥管理', '一把 key + base_url + 额度', '/keys.html'],
+  ['密钥管理', '一把 key + base_url + 额度', 'keys.html'],
 ];
 
 async function boot() {
@@ -582,7 +582,7 @@ async function boot() {
 $('run0').onclick = () => {
   const t = $('task0').value.trim();
   if (!t) return;
-  $('ans0').innerHTML = '已记录。执行在主界面：<a href="/world.html" target="_blank" style="color:var(--black);font-weight:600">打开主 AI 主界面 →</a>';
+  $('ans0').innerHTML = '已记录。执行在主界面：<a href="world.html" target="_blank" style="color:var(--black);font-weight:600">打开主 AI 主界面 →</a>';
 };
 
 /* 数据广场匹配 */
@@ -664,15 +664,15 @@ document.getElementById('mask').onclick = (e) => { if (e.target.id === 'mask') e
 /* 每次打开都显示公告 */
 /* 能力市场 */
 const CAP_LIST = [
-  ['主 AI 派活', 'orchestrator', '一句话 → 拆解 → 并行 → 交付', '30 次派活', '/world.html', 1, '◍'],
-  ['个体 AI 记忆', 'memory', '画像 / 规矩 / 教训，注入系统提示', '40 条规则', '/unm.html', 1, '◐'],
-  ['世界 AI 检索', 'retrieval', '外网 / 国内 / GitHub / 本地 RAG', '87 个模型', '/market.html', 1, '◈'],
-  ['论文雷达', 'paper', 'arXiv 每日扫描，抽架构机制', '185 篇', '/market.html', 1, '◎'],
+  ['主 AI 派活', 'orchestrator', '一句话 → 拆解 → 并行 → 交付', '30 次派活', 'world.html', 1, '◍'],
+  ['个体 AI 记忆', 'memory', '画像 / 规矩 / 教训，注入系统提示', '40 条规则', 'unm.html', 1, '◐'],
+  ['世界 AI 检索', 'retrieval', '外网 / 国内 / GitHub / 本地 RAG', '87 个模型', 'market.html', 1, '◈'],
+  ['论文雷达', 'paper', 'arXiv 每日扫描，抽架构机制', '185 篇', 'market.html', 1, '◎'],
   ['自进化 RSI', 'rsi', '自评 → 改自己 → 校验 → 回滚', '20 轮账本', '/rsi.html', 1, '♻'],
-  ['白帽台 Kali', 'security', 'nmap / gobuster / nikto 白名单执行', '可执行', '/kali.html', 1, '⚔'],
-  ['密钥管理', 'key', '一把 key + base_url + 额度', '9 组通道', '/keys.html', 1, '⚿'],
-  ['算法矩阵', 'router', '先算难度再决定花多少算力', '7 条闸门', '/matrix2.html', 1, '⊞'],
-  ['点阵成真', 'canvas', '粒子从四处飞回拼成人像', '独立可用', '/dot-morph.html', 0, '✦'],
+  ['白帽台 Kali', 'security', 'nmap / gobuster / nikto 白名单执行', '可执行', 'kali.html', 1, '⚔'],
+  ['密钥管理', 'key', '一把 key + base_url + 额度', '9 组通道', 'keys.html', 1, '⚿'],
+  ['算法矩阵', 'router', '先算难度再决定花多少算力', '7 条闸门', 'matrix2.html', 1, '⊞'],
+  ['点阵成真', 'canvas', '粒子从四处飞回拼成人像', '独立可用', 'dot-morph.html', 0, '✦'],
   ['能力交易', 'trade', '能力定价、分成、结算', '未做', '', 0, '◇'],
   ['跨设备记忆', 'sync', '个体 AI 记忆跟着人走', '未做', '', 0, '⇄'],
   ['结果自动判定', 'judge', '判"做对了"而不是"跑过了"', '未做', '', 0, '✓'],
