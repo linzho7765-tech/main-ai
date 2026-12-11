@@ -1,0 +1,593 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>世界 AI · 主控台</title>
+<link rel="icon" type="image/png" href="/icon-unm.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{
+    --bg:#f3f5fa; --card:#ffffff; --line:#e9edf4; --line2:#dfe5ef;
+    --ink:#1b2333; --ink2:#4a5568; --sub:#5e5e66; --sub2:#6f6f76;
+    --black:#0a0a0a; --black-soft:#efeff0; --black-line:#d6d6da;
+    --green:#12b76a; --green-soft:#e8f9f0;
+    --violet:#7c5cff; --violet-soft:#f0ecff;
+    --amber:#f79009; --amber-soft:#fff6e6;
+    --r:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font:13.5px/1.65 -apple-system,"PingFang SC","Microsoft YaHei UI",sans-serif;
+    -webkit-font-smoothing:antialiased;height:100vh;overflow:hidden;
+    display:grid;grid-template-columns:212px 1fr}
+  a{color:inherit;text-decoration:none}
+
+  /* 侧栏 */
+  .side{background:#fff;border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+  .brand .mk{width:34px;height:34px;border-radius:10px;object-fit:contain;background:#000;display:block}
+  .brand b{font-size:13.5px}
+  .brand span{display:block;font-size:10.5px;color:var(--sub2);margin-top:1px}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:13px;color:var(--ink2);cursor:pointer}
+  .nav a:hover{background:var(--black-soft)}
+  .nav a.on{background:var(--black);color:#fff;font-weight:600}
+  .nav i{font-style:normal;width:16px;text-align:center;font-size:12px;opacity:.8}
+  .side .sp{flex:1}
+  .ver{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--sub);padding:0 6px}
+  .ver i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+
+  /* 主区 */
+  main{overflow:auto;padding:20px 26px 50px}
+  .view{display:block;scroll-margin-top:16px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  .view.on{display:block}
+  .topbar{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+  .topbar h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .topbar .sub{font-size:11.5px;color:var(--sub2);margin-top:2px}
+  .topbar .right{margin-left:auto;display:flex;gap:9px;align-items:center}
+  .search{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line2);
+    border-radius:11px;padding:9px 13px;min-width:260px}
+  .search input{border:0;outline:0;font:inherit;font-size:12.5px;flex:1;background:transparent}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line2);
+    background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-size:12.5px;color:var(--ink2);cursor:pointer}
+  .btn:hover{background:#f5f5f6}
+  .btn.primary{background:var(--black);border-color:var(--black);color:#fff;font-weight:600;white-space:nowrap;flex:0 0 auto;min-width:104px}
+
+  .hero{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-bottom:14px}
+  .hero h2{font-size:17px;font-weight:600}
+  .hero .row{display:flex;gap:10px;margin-top:12px}
+  .hero input{flex:1;border:1px solid var(--line2);border-radius:11px;padding:11px 14px;font:inherit;font-size:13px;outline:0}
+  .hero input:focus{border-color:#b9c0cc}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+  .kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:11.5px;color:var(--sub2)}
+  .kpi .ico{float:right;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;
+    background:var(--black-soft);color:var(--ink2)}
+
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;cursor:pointer}
+  .card:hover{border-color:var(--black-line)}
+  .card .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;margin-bottom:9px}
+  .card b{display:block;font-size:13px;font-weight:600}
+  .card p{font-size:11.5px;color:var(--sub2);margin-top:3px;line-height:1.6}
+  .card .go{font-size:11.5px;color:var(--ink2);margin-top:8px;font-weight:500}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th{text-align:left;font-weight:500;font-size:11px;color:var(--sub2);padding:10px 14px;background:#fafbfd;border-bottom:1px solid var(--line)}
+  td{padding:11px 14px;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--ink2)}
+  .tag{display:inline-block;font-size:10.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--sub2)}
+  .tag.ok{color:var(--green);border-color:#bfe9d4;background:var(--green-soft)}
+  .tag.warn{color:var(--amber);border-color:#ffe3b8;background:var(--amber-soft)}
+  /* 能力市场卡片 */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .cap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;cursor:pointer;transition:.15s}
+  .cap:hover{border-color:var(--black-line);transform:translateY(-1px)}
+  .cap .ch{display:flex;align-items:center;gap:9px}
+  .cap .ci{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;background:var(--black-soft)}
+  .cap b{font-size:13px}
+  .cap .src{font-size:10.5px;color:var(--sub2);margin-top:1px}
+  .cap p{font-size:11.5px;color:var(--sub2);margin-top:8px;line-height:1.7;min-height:38px}
+  .cap .cf{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .cap .st{font-size:10.5px;padding:1px 8px;border-radius:999px;border:1px solid #bfe9d4;background:var(--green-soft);color:var(--green)}
+  .cap .st.warn{border-color:#ffe3b8;background:var(--amber-soft);color:var(--amber)}
+  .cap .cf .use{margin-left:auto;font-size:11px;border:1px solid var(--line2);background:#fff;border-radius:7px;padding:3px 10px;cursor:pointer}
+  .cap .cf .use:hover{background:#f5f5f6}
+  /* 右上角常驻公告按钮 */
+  #fabNotice{position:fixed;top:14px;right:18px;z-index:60;display:flex;align-items:center;gap:7px;
+    background:var(--black);color:#fff;border:1px solid var(--black);border-radius:999px;
+    padding:7px 14px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;
+    box-shadow:0 8px 22px rgba(10,10,10,.22)}
+  #fabNotice:hover{background:#000}
+  .fabDot{width:6px;height:6px;border-radius:50%;background:#ff5a5a;box-shadow:0 0 0 3px rgba(255,90,90,.22)}
+  /* 公告条 */
+  .notice{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+    border-left:3px solid var(--black);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+  .notice .nt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
+  .ntag{font-size:10.5px;font-weight:600;background:var(--black);color:#fff;border-radius:5px;padding:2px 7px;letter-spacing:.06em}
+  .notice b{color:var(--ink);font-size:13px}
+  .notice .nd{color:var(--sub2)}
+  .notice .nact{margin-left:auto;display:flex;gap:8px}
+  /* 公告弹窗 */
+  .mask{position:fixed;inset:0;background:rgba(16,18,24,.42);display:none;place-items:center;z-index:50;backdrop-filter:blur(2px)}
+  .mask.on{display:grid}
+  .modal{width:min(620px,92vw);background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(16,18,24,.28);
+    padding:24px 26px;max-height:82vh;overflow:auto}
+  .modal h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+  .modal .mdate{font-size:11.5px;color:var(--sub2);margin-top:3px}
+  .modal h3{font-size:13px;font-weight:600;margin:18px 0 6px}
+  .modal p,.modal li{font-size:12.5px;color:var(--ink2);line-height:1.9}
+  .modal ul{padding-left:18px}
+  .modal .mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+  .modal .kv{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+  .modal .kv b{font-weight:500;color:var(--ink)}
+  /* 三层标牌 */
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 14px}
+  .layer{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;display:flex;flex-direction:column;gap:8px}
+  .layer .lt{display:flex;align-items:center;gap:9px}
+  .badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:7px;letter-spacing:.02em}
+  .b-main{background:var(--black);color:#fff}
+  .b-self{background:var(--violet-soft);color:var(--violet)}
+  .b-world{background:var(--green-soft);color:var(--green)}
+  .layer .lr{font-size:11px;color:var(--sub2)}
+  .layer .ln{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+  .layer .ls{font-size:11px;color:var(--sub2);margin-top:-6px}
+  .layer .btn{align-self:flex-start;margin-top:4px}
+  h3{font-size:13px;font-weight:600;margin:18px 0 8px}
+  .note{font-size:11.5px;color:var(--sub2);margin-top:10px;line-height:1.8}
+  .score{font-family:ui-monospace,Consolas,monospace;font-weight:600}
+  .bar{height:3px;background:#eceef3;border-radius:2px;margin-top:4px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--black)}
+</style>
+</head>
+<body>
+  <button id="fabNotice" title="公告">
+    <span class="fabDot"></span>公告
+  </button>
+
+
+<div class="side">
+  <div class="brand"><img class="mk" src="/icon-unm.png" alt="未解之谜"><div><b>未解之谜</b><span>UNSOLVED · v0.1 本机运行</span></div></div>
+  <div class="nav" id="nav">
+    <a class="on" data-v="home"><i>⌂</i>主页</a>
+    <a data-v="caps"><i>◇</i>能力市场</a>
+    <a data-v="connector"><i>⚯</i>连接器</a>
+    <a data-v="onekey"><i>⚿</i>One key</a>
+    <a data-v="matrix"><i>⊞</i>算力矩阵</a>
+  </div>
+  <div class="sp"></div>
+  <div class="ver"><i></i>内核在线 · 本机</div>
+</div>
+
+<main>
+    <div class="notice" id="notice">
+      <div class="nt">
+        <span class="ntag">公告</span>
+        <b>【公告】学生党的早期项目：多模型调度 + 结果验证</b>
+        <span class="nd">早期原型，不是成品。调度和验证还没做出来，求试用、求批评。</span>
+      </div>
+      <div class="nact">
+        <button class="btn" id="noticeMore">看详情</button>
+        <button class="btn primary" id="noticeOk">知道了</button>
+      </div>
+    </div>
+
+  <!-- 主页 -->
+  <section class="view on" id="v-home">
+    <div class="topbar">
+      <div><h1>世界 AI · 主控台</h1><div class="sub">理解 → 组织 → 交付，主 AI 替你调动全世界的模型</div></div>
+      <div class="right"><div class="search"><span>⌕</span><input id="q0" placeholder="搜索应用、能力、开源项目…"></div>
+        <button class="btn primary" id="go0">交给主 AI</button></div>
+    </div>
+
+    <div class="hero">
+      <h2>说清你要什么，我给你做出来</h2>
+      <div class="row"><input id="task0" placeholder="比如：给我做一页产品介绍落地页"><button class="btn primary" id="run0">交给主 AI</button></div>
+      <div class="note" id="ans0"></div>
+    </div>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="lt"><span class="badge b-main">主 AI</span><span class="lr">调度 · 拆解 · 派活 · 验收</span></div>
+        <div class="ln" id="L1">–</div><div class="ls">次派活</div>
+        <button class="btn primary" onclick="window.open('/world.html','_blank')">进入主 AI</button>
+      </div>
+      <div class="layer">
+        <div class="lt"><span class="badge b-self">个体 AI</span><span class="lr">画像 · 规矩 · 教训</span></div>
+        <div class="ln" id="L2">–</div><div class="ls">条规则</div>
+        <button class="btn" onclick="window.open('/unm.html','_blank')">进入个体 AI</button>
+      </div>
+      <div class="layer">
+        <div class="lt"><span class="badge b-world">世界 AI</span><span class="lr">检索 · 工具 · 模型</span></div>
+        <div class="ln" id="L3">–</div><div class="ls">个可用模型</div>
+        <button class="btn" onclick="window.open('/market.html','_blank')">进入世界 AI</button>
+      </div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span class="ico">◈</span><b id="k1">–</b><span>可用模型</span></div>
+      <div class="kpi"><span class="ico">▦</span><b id="k2">–</b><span>派活记录</span></div>
+      <div class="kpi"><span class="ico">◎</span><b id="k3">–</b><span>论文入库</span></div>
+      <div class="kpi"><span class="ico">◐</span><b id="k4">–</b><span>记忆规则</span></div>
+    </div>
+
+    <div class="cards">
+      <div class="card" data-go="market"><div class="ic" style="background:var(--black-soft)">▤</div><b>数据广场</b><p>模型能力、开源底座、交付案例集中展示</p><div class="go">去看 →</div></div>
+      <div class="card" data-go="connector"><div class="ic" style="background:var(--violet-soft);color:var(--violet)">⚯</div><b>连接器</b><p>把能力装进 Claude Code / Codex / 豆包</p><div class="go">去装 →</div></div>
+      <div class="card" data-go="onekey"><div class="ic" style="background:var(--green-soft);color:var(--green)">⚿</div><b>One key</b><p>一把 key + base_url + 额度</p><div class="go">去看 →</div></div>
+      <div class="card" data-go="matrix"><div class="ic" style="background:var(--amber-soft);color:var(--amber)">⊞</div><b>算力矩阵</b><p>先算任务难度，再决定花多少算力</p><div class="go">去算 →</div></div>
+    </div>
+
+    <h3>它现在能做的（全部已验证）</h3>
+    <table>
+      <thead><tr><th style="width:26%">能力</th><th>说明</th><th style="width:12%">状态</th><th style="width:12%">打开</th></tr></thead>
+      <tbody id="capTable"></tbody>
+    </table>
+  </section>
+
+  <!-- 能力市场 -->
+  <section class="view" id="v-caps">
+    <div class="topbar">
+      <div><h1>能力市场</h1><div class="sub">可以拿来用的能力，按「已验证 / 待验证」分开摆。点卡片直接用。</div></div>
+      <div class="right"><button class="btn" id="publishCap">＋ 发布能力</button></div>
+    </div>
+
+    <div class="hero" style="padding:16px 18px">
+      <div class="row">
+        <input id="qcap" placeholder="找能力，例如：渗透 / 记忆 / 论文 / 出图">
+        <button class="btn primary" id="goCap">搜索</button>
+      </div>
+      <div class="note" id="capMeta">下面九张卡是我们自己的；搜别的会自动走匹配算法。</div>
+    </div>
+
+    <h3>已验证（能跑，点开就用）</h3>
+    <div class="caps" id="capGrid1"></div>
+
+    <h3>待验证 / 半成品</h3>
+    <div class="caps" id="capGrid2"></div>
+
+    <h3>搜索结果</h3>
+    <table>
+      <thead><tr><th style="width:10%">分数</th><th style="width:28%">名称</th><th>说明</th><th style="width:12%">验证</th><th style="width:10%">打开</th></tr></thead>
+      <tbody id="capRes"><tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">在上面的框里搜一下。</td></tr></tbody>
+    </table>
+      <h3 style="margin-top:26px">数据广场（能力市场的一部分）</h3>
+<div class="hero">
+      <h2>数据广场 · 能力匹配</h2>
+      <div class="row">
+        <input id="q" placeholder="例如：渗透扫描 / 论文架构 / 记忆规则">
+        <button class="btn primary" id="go">匹配</button>
+        <button class="btn" id="onlyV">只看已验证</button>
+      </div>
+      <div class="note" id="meta">算法：CJK 二字切片 + 英文词 → IDF 加权 → 字段权重 name 3 / tags 2 / desc 1 → ×0.78 + 验证等级 ×0.22</div>
+    </div>
+
+    <table>
+      <thead><tr><th style="width:10%">分数</th><th style="width:30%">名称</th><th>说明</th><th style="width:14%">验证</th><th style="width:10%">打开</th></tr></thead>
+      <tbody id="results"><tr><td colspan="5" style="color:var(--sub2);padding:18px 14px">输入关键词后按「匹配」。</td></tr></tbody>
+    </table>
+
+    <h3>已接入的模型通道</h3>
+    <table>
+      <thead><tr><th style="width:30%">通道</th><th>base_url</th><th style="width:12%">密钥</th><th style="width:10%">模型数</th></tr></thead>
+      <tbody id="channels"></tbody>
+    </table>
+  
+
+  
+</section>
+
+  <!-- 连接器 -->
+  <section class="view" id="v-connector">
+    <div class="topbar"><div><h1>连接器</h1><div class="sub">把我们主 AI 的能力，装进你已经在用的 Agent 里</div></div></div>
+
+    <table>
+      <thead><tr><th style="width:22%">Agent</th><th>状态</th><th style="width:22%">操作</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude Code</b></td><td>本机已安装（WSL · /usr/local/bin/claude）</td><td><button class="btn primary" data-copy="claude">复制安装说明</button></td></tr>
+        <tr><td><b>Codex</b></td><td>本机已安装（WSL · /usr/local/bin/codex）</td><td><button class="btn primary" data-copy="codex">复制安装说明</button></td></tr>
+        <tr><td><b>豆包 / 其他</b></td><td>不在名单里，用复制说明这条路</td><td><button class="btn" data-copy="other">复制说明</button></td></tr>
+      </tbody>
+    </table>
+    <div class="note" id="cpNote">点「复制」后可直接粘进它的会话。</div>
+  </section>
+
+  <!-- One key -->
+  <section class="view" id="v-onekey">
+    <div class="topbar"><div><h1>密钥管理</h1><div class="sub">创建长效密钥并设置额度，供脚本与外部程序调用平台能力</div></div></div>
+    <div class="hero">
+      <h2>未解之谜 Key（OneKey）</h2>
+      <div class="note">一把 Key 调用所有模型与数据接口。可在第三方客户端里配合 base_url 使用。</div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="copyBase">复制 base_url</button><code id="baseUrl">–</code></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:28%">通道</th><th>base_url</th><th style="width:14%">密钥</th><th style="width:10%">模型数</th></tr></thead>
+      <tbody id="keys"></tbody>
+    </table>
+  </section>
+
+  <!-- 算力矩阵 -->
+  <section class="view" id="v-matrix">
+    <div class="topbar"><div><h1>算力矩阵</h1><div class="sub">先算任务有多难，再决定花多少算力。够用就行。</div></div></div>
+    <div class="hero">
+      <h2>任务复杂度 → 档位 → 选模型</h2>
+      <div class="row"><input id="task" placeholder="把这个仓库重构一下，要求并发安全，并写测试"><button class="btn primary" id="runPlan">算一下</button></div>
+      <div class="note" id="pickNote"></div>
+    </div>
+    <table>
+      <thead><tr><th style="width:32%">模型</th><th>档</th><th>成本系数</th><th>能力达标</th><th>成本优势</th><th>档位贴合</th><th style="width:12%">总分</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="7" style="color:var(--sub2);padding:18px 14px">先在上面写一句任务。</td></tr></tbody>
+    </table>
+    <h3>垃圾过滤闸门（花钱前先过这七条）</h3>
+    <table><tbody id="rules"></tbody></table>
+  </section>
+</main>
+
+  <!-- 公告弹窗 -->
+  <div class="mask" id="mask">
+    <div class="modal">
+      <h2>【公告】一个学生党的早期项目：多模型调度 + 结果验证</h2>
+      <div class="mdate">求试用、求批评 · 2026-12-11</div>
+
+      <p>我是个学生，零经验，没钱，一个人做。先说清楚：<b>这是早期原型，不是成品</b>，我也不知道它最后能不能成。</p>
+
+      <h3>一、我想解决的问题</h3>
+      <p>现在让 AI 生成东西很快，但确认它做对了很慢；可用的模型很多，却不知道每个任务该用哪个、花了多少钱。我想做一层：</p>
+      <ul>
+        <li>一个任务进来，选最便宜、够用的模型；</li>
+        <li>跑完自动检查结果（通过 / 没通过）；</li>
+        <li>显示每个任务花了多少钱。</li>
+      </ul>
+
+      <h3>二、现在有什么（真实情况）</h3>
+      <ul>
+        <li>已接入 70 多个模型的中转站（文本、代码、视频）</li>
+        <li>一个能力市场风格的界面（<b>以界面为主，底层未完成</b>）</li>
+        <li>套用了 DeepSeek 10 月 31 日发布的 Super-agent 开源原型</li>
+        <li>11 月的几个 demo</li>
+      </ul>
+      <p><b>没有的：</b>调度和验证目前还没做出来；没有用户，没有数据。</p>
+
+      <h3>三、接下来</h3>
+      <p>用 100 个小任务，对比"有筛选"和"无筛选"的成本与通过率，代码和数据公开。</p>
+
+      <h3>四、我踩过的坑</h3>
+      <p>让 Agent 一次做整个产品，做出来没法用；让它改界面里一个小方块也改不了。所以现在改成：<b>每次只做一小块，先写测试，通过才保留</b>。</p>
+
+      <h3>五、想请你</h3>
+      <ul>
+        <li>试一下 demo，告诉我哪里不对；</li>
+        <li>告诉我这个思路的漏洞；</li>
+        <li>如果你做过类似的调度或验证，说说你的办法；</li>
+        <li>有兴趣一起做的，留言或联系我。</li>
+      </ul>
+
+      <p style="margin-top:12px">仓库与许可证写在 GitHub 仓库里。<b>欢迎批评，也欢迎有人说"这没价值"，那样我能少走弯路。</b></p>
+
+      <div class="mfoot">
+        <button class="btn" id="mClose">关闭</button>
+        <button class="btn primary" id="mOk">知道了</button>
+      </div>
+    </div>
+  </div>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const TIER = ['轻', '中', '重', '顶'];
+
+/* 视图切换 */
+document.querySelectorAll('.nav a').forEach((a) => a.onclick = (e) => {
+  e.preventDefault();
+  document.querySelectorAll('.nav a').forEach((x) => x.classList.remove('on'));
+  a.classList.add('on');
+  const target = document.getElementById('v-' + a.dataset.v);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.querySelectorAll('.card[data-go]').forEach((c) => c.onclick = () => {
+  const t = document.querySelector('.nav a[data-v="' + c.dataset.go + '"]');
+  if (t) t.click();
+});
+
+/* 数据 */
+const CAPS = [
+  ['主 AI 派活', '一句话 → 拆解 → 并行 → 交付', '/world.html'],
+  ['个体 AI 记忆', '画像 / 规矩 / 教训，注入系统提示', '/unm.html'],
+  ['世界 AI 检索', '外网 / 国内 / GitHub / 本地 RAG', '/market.html'],
+  ['白帽台 Kali', 'nmap / gobuster / nikto 接入', '/kali.html'],
+  ['自进化 RSI', '自评 → 改自己 → 校验 → 回滚', '/rsi.html'],
+  ['密钥管理', '一把 key + base_url + 额度', '/keys.html'],
+];
+
+async function boot() {
+  $('capTable').innerHTML = CAPS.map(([n, d, u]) =>
+    '<tr><td><b>' + n + '</b></td><td style="color:var(--sub)">' + d + '</td>' +
+    '<td><span class="tag ok">已运行</span></td>' +
+    '<td><button class="btn" onclick="window.open(\'' + u + '\',\'_blank\')">打开</button></td></tr>').join('');
+
+  const get = (u) => fetch(u).then((r) => r.json()).catch(() => ({}));
+  const [state, mem, papers, keys] = await Promise.all([
+    get('/api/state'), get('/api/memory'), get('/api/papers'), get('/api/relay/keys'),
+  ]);
+  const models = new Set();
+  (keys.keys || []).forEach((k) => (k.models || []).forEach((m) => m && models.add(m)));
+  const st = (mem.memory || {}).stats || {};
+  $('k1').textContent = models.size;
+  $('k2').textContent = (state.runs || []).length;
+  $('k3').textContent = (papers.papers || []).length;
+  $('k4').textContent = st.rules || 0;
+  $('L1').textContent = (state.runs || []).length;
+  $('L2').textContent = st.rules || 0;
+  $('L3').textContent = models.size;
+
+  const base = (keys.keys && keys.keys[0]) ? keys.keys[0].baseUrl : '–';
+  $('baseUrl').textContent = base;
+  $('copyBase').onclick = async () => {
+    try { await navigator.clipboard.writeText(base); $('copyBase').textContent = '已复制'; } catch (e) {}
+  };
+
+  const row = (k) => '<tr><td><b>' + (k.name || k.id) + '</b></td><td><code>' + (k.baseUrl || '–') + '</code></td>' +
+    '<td class="tag">' + (k.keyTail ? '••••' + k.keyTail : '（未填）') + '</td>' +
+    '<td>' + ((k.models || []).length) + '</td></tr>';
+  $('channels').innerHTML = (keys.keys || []).map(row).join('');
+  $('keys').innerHTML = (keys.keys || []).map(row).join('');
+}
+
+/* 主页派活 */
+$('run0').onclick = () => {
+  const t = $('task0').value.trim();
+  if (!t) return;
+  $('ans0').innerHTML = '已记录。执行在主界面：<a href="/world.html" target="_blank" style="color:var(--black);font-weight:600">打开主 AI 主界面 →</a>';
+};
+
+/* 数据广场匹配 */
+let onlyVerified = false;
+$('onlyV').onclick = () => {
+  onlyVerified = !onlyVerified;
+  $('onlyV').textContent = onlyVerified ? '只看已验证 ✓' : '只看已验证';
+  doMatch();
+};
+$('go').onclick = doMatch;
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter') doMatch(); });
+
+async function doMatch() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  $('results').innerHTML = '<tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">匹配中…</td></tr>';
+  const url = '/api/match?q=' + encodeURIComponent(q) + '&limit=10' + (onlyVerified ? '&verified=1' : '');
+  const j = await (await fetch(url)).json().catch(() => ({}));
+  if (!j.results || !j.results.length) {
+    $('results').innerHTML = '<tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">没有命中。</td></tr>';
+    return;
+  }
+  $('meta').textContent = '语料 ' + j.corpus + ' 条 · 命中 ' + j.matched + ' · 分词：' + (j.tokens || []).join(' / ');
+  const VER = { verified: ['已验证', 'ok'], installed: ['已安装', 'ok'], served: ['可访问', 'ok'], listed: ['仅登记', 'warn'], fetched: ['仅抓取', 'warn'] };
+  $('results').innerHTML = j.results.map((r) => {
+    const v = VER[r.verify] || ['未验证', 'warn'];
+    return '<tr>' +
+      '<td><div class="score">' + r.score.toFixed(2) + '</div><div class="bar"><i style="width:' + Math.round(r.score * 100) + '%"></i></div></td>' +
+      '<td><b>' + r.name + '</b><div style="font-size:10.5px;color:var(--sub2)">' + r.kind + ' · ' + (r.why || '') + '</div></td>' +
+      '<td style="color:var(--sub)">' + (r.desc || '') + '</td>' +
+      '<td><span class="tag ' + v[1] + '">' + v[0] + '</span></td>' +
+      '<td>' + (r.go ? '<button class="btn" onclick="window.open(\'' + r.go + '\',\'_blank\')">打开</button>' : '–') + '</td>' +
+      '</tr>';
+  }).join('');
+}
+
+/* 连接器复制 */
+const SNIP = {
+  claude: '未解之谜 · 本机入口\nPOST http://127.0.0.1:8787/api/agent/run\n  body {"instruction":"...","mode":"orchestrate"}\n  → SSE，最终在 type=final\n需要时直接调用，不要自己重写执行逻辑。',
+  codex: '本地入口 http://127.0.0.1:8787\n/api/agent/run（POST，SSE）\n/api/state · /api/kali/runs · /api/match?q=\n用 curl 调，不要假设还有别的接口。',
+  other: '请用 HTTP 调用：POST http://127.0.0.1:8787/api/agent/run，json body {"instruction":"..."}，响应 text/event-stream，逐行 data: {...}，结果在 type=final。'
+};
+document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(SNIP[b.dataset.copy] || ''); b.textContent = '已复制 ✓'; }
+  catch (e) { $('cpNote').textContent = SNIP[b.dataset.copy]; }
+});
+
+/* 算力矩阵 */
+$('runPlan').onclick = async () => {
+  const task = $('task').value.trim();
+  if (!task) return;
+  $('runPlan').disabled = true; $('runPlan').textContent = '算…';
+  try {
+    const j = await (await fetch('/api/router/plan', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ task }),
+    })).json();
+    $('pickNote').textContent = '复杂度 ' + j.complexity + '/100 → 最低档 ' + TIER[j.needTier] +
+      ' → 选 ' + j.decision.model + '，相比最贵模型省 ' + j.decision.savedVsMostExpensive + '。' +
+      '（成本系数为相对值，非真实单价）';
+    $('rows').innerHTML = j.candidates.map((c) =>
+      '<tr><td><b>' + c.name + '</b><div style="font-size:10.5px;color:var(--sub2)">' + (c.group || '') + '</div></td>' +
+      '<td>' + TIER[c.tier] + '</td><td>×' + c.cost + '</td>' +
+      '<td>' + c.matrix.能力达标 + '</td><td>' + c.matrix.成本优势 + '</td><td>' + c.matrix.档位贴合 + '</td>' +
+      '<td><div class="score">' + c.score.toFixed(3) + '</div><div class="bar"><i style="width:' + Math.round(c.score * 100) + '%"></i></div></td></tr>').join('');
+    $('rules').innerHTML = j.junkGate.rules.map((r) =>
+      '<tr><td style="width:34%"><b>' + r.name + '</b></td><td style="color:var(--sub)">' + r.why + '</td></tr>').join('');
+  } catch (e) {
+    $('pickNote').textContent = '出错：' + e.message;
+  }
+  $('runPlan').disabled = false; $('runPlan').textContent = '算一下';
+};
+
+document.getElementById('noticeOk').onclick = () => { document.getElementById('notice').style.display = 'none';  };
+document.getElementById('fabNotice').onclick = () => document.getElementById('mask').classList.add('on');
+document.getElementById('noticeMore').onclick = () => document.getElementById('mask').classList.add('on');
+document.getElementById('mClose').onclick = () => document.getElementById('mask').classList.remove('on');
+document.getElementById('mOk').onclick = () => { document.getElementById('mask').classList.remove('on'); document.getElementById('notice').style.display='none';  };
+document.getElementById('mask').onclick = (e) => { if (e.target.id === 'mask') e.target.classList.remove('on'); };
+/* 每次打开都显示公告 */
+/* 能力市场 */
+const CAP_LIST = [
+  ['主 AI 派活', 'orchestrator', '一句话 → 拆解 → 并行 → 交付', '30 次派活', '/world.html', 1, '◍'],
+  ['个体 AI 记忆', 'memory', '画像 / 规矩 / 教训，注入系统提示', '40 条规则', '/unm.html', 1, '◐'],
+  ['世界 AI 检索', 'retrieval', '外网 / 国内 / GitHub / 本地 RAG', '87 个模型', '/market.html', 1, '◈'],
+  ['论文雷达', 'paper', 'arXiv 每日扫描，抽架构机制', '185 篇', '/market.html', 1, '◎'],
+  ['自进化 RSI', 'rsi', '自评 → 改自己 → 校验 → 回滚', '20 轮账本', '/rsi.html', 1, '♻'],
+  ['白帽台 Kali', 'security', 'nmap / gobuster / nikto 白名单执行', '可执行', '/kali.html', 1, '⚔'],
+  ['密钥管理', 'key', '一把 key + base_url + 额度', '9 组通道', '/keys.html', 1, '⚿'],
+  ['算力矩阵', 'router', '先算难度再决定花多少算力', '7 条闸门', '/matrix2.html', 1, '⊞'],
+  ['点阵成真', 'canvas', '粒子从四处飞回拼成人像', '独立可用', '/dot-morph.html', 0, '✦'],
+  ['能力交易', 'trade', '能力定价、分成、结算', '未做', '', 0, '◇'],
+  ['跨设备记忆', 'sync', '个体 AI 记忆跟着人走', '未做', '', 0, '⇄'],
+  ['结果自动判定', 'judge', '判"做对了"而不是"跑过了"', '未做', '', 0, '✓'],
+];
+
+function capCard([name, tag, desc, stat, go, ok, icon]) {
+  return '<div class="cap" ' + (go ? 'onclick="window.open(\'' + go + '\',\'_blank\')"' : '') + '>' +
+    '<div class="ch"><div class="ci">' + icon + '</div><div><b>' + name + '</b><div class="src">' + tag + '</div></div></div>' +
+    '<p>' + desc + '</p>' +
+    '<div class="cf"><span class="st ' + (ok ? '' : 'warn') + '">' + (ok ? '已验证' : '待做') + '</span>' +
+    '<span style="font-size:10.5px;color:var(--sub2)">' + stat + '</span>' +
+    '<span class="use">' + (go ? '打开' : '未开放') + '</span></div></div>';
+}
+
+function renderCaps() {
+  const g1 = document.getElementById('capGrid1');
+  const g2 = document.getElementById('capGrid2');
+  if (!g1 || !g2) return;
+  g1.innerHTML = CAP_LIST.filter((c) => c[5]).map(capCard).join('');
+  g2.innerHTML = CAP_LIST.filter((c) => !c[5]).map(capCard).join('');
+}
+renderCaps();
+
+document.getElementById('publishCap').onclick = () => alert('发布能力需要后端写入接口，这一步还没做。\n现在市面上的是本地已有的 12 条。');
+
+const goCap = async () => {
+  const q = document.getElementById('qcap').value.trim();
+  if (!q) return;
+  const tb = document.getElementById('capRes');
+  tb.innerHTML = '<tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">搜索中…</td></tr>';
+  const j = await (await fetch('/api/match?q=' + encodeURIComponent(q) + '&limit=10')).json().catch(() => ({}));
+  if (!j.results || !j.results.length) {
+    tb.innerHTML = '<tr><td colspan="5" style="padding:16px 14px;color:var(--sub2)">没有命中。</td></tr>';
+    return;
+  }
+  document.getElementById('capMeta').textContent = '语料 ' + j.corpus + ' 条 · 命中 ' + j.matched + ' · 分词：' + (j.tokens || []).join(' / ');
+  const VER = { verified: ['已验证', 'ok'], installed: ['已安装', 'ok'], served: ['可访问', 'ok'], listed: ['仅登记', 'warn'], fetched: ['仅抓取', 'warn'] };
+  tb.innerHTML = j.results.map((r) => {
+    const v = VER[r.verify] || ['未验证', 'warn'];
+    return '<tr><td><b>' + r.score.toFixed(2) + '</b></td><td><b>' + r.name + '</b><div style="font-size:10.5px;color:var(--sub2)">' + r.kind + ' · ' + (r.why || '') + '</div></td>' +
+      '<td style="color:var(--sub)">' + (r.desc || '') + '</td>' +
+      '<td><span class="tag ' + v[1] + '">' + v[0] + '</span></td>' +
+      '<td>' + (r.go ? '<button class="btn" onclick="window.open(\'' + r.go + '\',\'_blank\')">打开</button>' : '–') + '</td></tr>';
+  }).join('');
+};
+document.getElementById('goCap').onclick = goCap;
+document.getElementById('qcap').addEventListener('keydown', (e) => { if (e.key === 'Enter') goCap(); });
+
+boot();
+/* 视图路由：支持 #home / #caps / #market … */
+function showView(v) {
+  const nav = document.querySelector('.nav a[data-v="' + v + '"]');
+  if (nav) nav.click();
+}
+
+
+</script>
+</body>
+</html>

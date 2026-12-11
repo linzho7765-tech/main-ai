@@ -1,0 +1,16 @@
+# 运行时数据：密钥、会话、截图、记录
+data/
+relay-keys.json
+*.key
+*.pem
+*.jsonl
+.env
+.env.*
+node_modules/
+
+# 录屏与截图（可能含密钥/账号）
+*.mp4
+*.mov
+*.png
+*.jpg
+!docs/screens/*.png

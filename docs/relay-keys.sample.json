@@ -1,0 +1,13 @@
+{
+  "_说明": "复制成 data/relay-keys.json 再填自己的。这个文件不进仓库。",
+  "keys": [
+    {
+      "id": "text-main",
+      "name": "文本主通道",
+      "baseUrl": "https://你的服务商.example.com",
+      "apiKey": "在这里填你的 key",
+      "model": "你的默认模型名",
+      "models": ["模型A", "模型B"]
+    }
+  ]
+}

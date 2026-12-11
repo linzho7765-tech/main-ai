@@ -1,0 +1,370 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>未解之谜 · 世界 AI</title>
+<style>
+:root{
+  --bg:#05070F;
+  --glass:rgba(14,20,36,.52);
+  --glass-2:rgba(10,15,28,.72);
+  --line:rgba(120,170,255,.16);
+  --line-2:rgba(120,170,255,.32);
+  --tx:#E9F0FF;
+  --tx-2:#93A6C8;
+  --tx-3:#5A6C8C;
+  --cy:#5FE3FF;
+  --vi:#8B7CFF;
+  --pk:#FF6FB5;
+  --ok:#3DDC97;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--tx);overflow:hidden;
+  font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* ===== 背景：人像 + 星尘 ===== */
+#hero{position:fixed;inset:0;z-index:0;overflow:hidden;perspective:1400px}
+#heroImg{
+  position:absolute;inset:-6%;
+  width:112%;height:112%;object-fit:cover;object-position:64% 28%;
+  transform:translate3d(0,0,0) scale(1.02);transition:transform .35s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;filter:saturate(1.06) contrast(1.04);
+}
+#hero::after{ /* 压暗 + 蓝紫氛围 */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(1200px 620px at 22% 18%,rgba(8,12,26,.10),transparent 62%),
+    radial-gradient(900px 700px at 92% 80%,rgba(139,124,255,.16),transparent 60%),
+    linear-gradient(180deg,rgba(3,5,12,.35) 0%,rgba(3,5,12,.12) 38%,rgba(3,5,12,.72) 78%,rgba(3,5,12,.94) 100%);
+}
+#stars{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+
+/* ===== 顶层 ===== */
+.app{position:relative;z-index:2;height:100%;display:grid;
+  grid-template-columns:64px 1fr;grid-template-rows:64px 1fr auto;
+  grid-template-areas:"rail top" "rail stage" "rail dock"}
+
+/* 左侧图标轨 */
+.rail{grid-area:rail;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;
+  background:linear-gradient(180deg,rgba(6,10,20,.55),rgba(6,10,20,.25));
+  border-right:1px solid var(--line);backdrop-filter:blur(18px)}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:conic-gradient(from 210deg,var(--cy),var(--vi),var(--pk),var(--cy));color:#05070F;
+  box-shadow:0 0 22px rgba(95,227,255,.35)}
+.ri{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--tx-2);
+  font-size:15px;cursor:pointer;transition:.18s;position:relative}
+.ri:hover{background:rgba(120,170,255,.10);color:var(--tx)}
+.ri.on{background:rgba(95,227,255,.14);color:var(--cy);box-shadow:inset 0 0 0 1px rgba(95,227,255,.32)}
+.ri.on::before{content:"";position:absolute;left:-14px;width:2px;height:18px;border-radius:2px;
+  background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.rail .sp{flex:1}
+
+/* 顶栏 */
+.top{grid-area:top;display:flex;align-items:center;gap:14px;padding:0 22px;
+  border-bottom:1px solid var(--line);background:rgba(6,10,20,.30);backdrop-filter:blur(14px)}
+.brand b{font-size:15px;letter-spacing:.02em}
+.brand span{font-size:9px;letter-spacing:.3em;color:var(--tx-3);margin-left:9px}
+.pill{font-size:11px;color:var(--tx-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  display:flex;align-items:center;gap:6px;background:rgba(10,16,30,.5)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:11.5px;color:var(--tx-2)}
+
+/* 舞台：三个 AI 卡 */
+.stage{grid-area:stage;padding:22px 26px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  align-content:start;overflow:auto;max-width:820px}
+.card{
+  position:relative;border-radius:var(--r);padding:13px 15px;
+  background:var(--glass);border:1px solid var(--line);
+  backdrop-filter:blur(22px) saturate(1.1);
+  box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);
+  cursor:pointer;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;
+  transform-style:preserve-3d;
+}
+.card:hover{transform:translateY(-3px);border-color:var(--line-2);
+  box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(95,227,255,.18),inset 0 1px 0 rgba(255,255,255,.09)}
+.card::before{content:"";position:absolute;inset:0;opacity:0;transition:.25s;
+  background:radial-gradient(420px 220px at var(--mx,50%) var(--my,0%),rgba(95,227,255,.16),transparent 70%)}
+.card:hover::before{opacity:1}
+.ch{display:flex;align-items:center;gap:10px}
+.ci{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:14px;
+  background:rgba(95,227,255,.12);color:var(--cy);box-shadow:inset 0 0 0 1px rgba(95,227,255,.22)}
+.ci.v{background:rgba(139,124,255,.14);color:var(--vi);box-shadow:inset 0 0 0 1px rgba(139,124,255,.26)}
+.ci.p{background:rgba(255,111,181,.14);color:var(--pk);box-shadow:inset 0 0 0 1px rgba(255,111,181,.26)}
+.ct{font-size:14px;font-weight:600}
+.cs{font-size:10.5px;letter-spacing:.12em;color:var(--tx-3);margin-top:1px}
+.cn{margin-left:auto;font:600 22px/1 ui-monospace,Consolas,monospace;color:var(--tx);
+  font-variant-numeric:tabular-nums}
+.cd{font-size:12px;color:var(--tx-2);margin-top:12px;min-height:34px}
+.cb{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.tag{font-size:10.5px;color:var(--tx-2);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+
+/* 底部输入 */
+.dock{grid-area:dock;padding:12px 26px 18px;max-width:820px}
+.box{
+  border-radius:20px;padding:14px 16px;
+  background:var(--glass-2);border:1px solid var(--line-2);
+  backdrop-filter:blur(26px) saturate(1.15);
+  box-shadow:0 18px 60px rgba(0,0,0,.55),0 0 0 1px rgba(95,227,255,.10),inset 0 1px 0 rgba(255,255,255,.07);
+  transition:box-shadow .2s,border-color .2s;
+}
+.box:focus-within{border-color:rgba(95,227,255,.55);
+  box-shadow:0 20px 70px rgba(0,0,0,.6),0 0 0 1px rgba(95,227,255,.35),0 0 34px rgba(95,227,255,.18)}
+.row{display:flex;align-items:center;gap:9px}
+.row input{flex:1;border:0;outline:0;background:transparent;color:var(--tx);font:inherit;font-size:14.5px}
+.row input::placeholder{color:var(--tx-3)}
+.act{width:36px;height:36px;border-radius:12px;border:0;cursor:pointer;font-size:15px;color:#04121A;
+  background:linear-gradient(140deg,var(--cy),#7CC7FF);
+  box-shadow:0 6px 22px rgba(95,227,255,.38)}
+.act:hover{filter:brightness(1.07)}
+.hint{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.hint span{font-size:11px;color:var(--tx-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  cursor:pointer;transition:.16s;background:rgba(10,16,30,.4)}
+.hint span:hover{color:var(--cy);border-color:rgba(95,227,255,.4)}
+
+/* 输出抽屉 */
+.out{position:fixed;left:88px;right:26px;bottom:118px;max-height:38vh;overflow:auto;z-index:5;
+  border-radius:16px;padding:14px 16px;display:none;
+  background:rgba(6,10,20,.82);border:1px solid var(--line-2);backdrop-filter:blur(22px);
+  font:12.5px/1.75 ui-monospace,Consolas,monospace;white-space:pre-wrap;
+  box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.out.on{display:block}
+.out b{color:var(--cy)}
+</style>
+</head>
+<body>
+
+<div id="hero"><img id="heroImg" src="/hero-cosmos.png" alt="世界 AI"></div>
+<canvas id="stars"></canvas>
+
+<div class="app">
+  <div class="rail">
+    <div class="logo">未</div>
+    <div class="ri on" data-v="stage">◍</div>
+    <div class="ri" data-v="mem">◐</div>
+    <div class="ri" data-v="world">◈</div>
+    <div class="ri" data-v="papers">◎</div>
+    <div class="ri" data-v="rsi">♻</div>
+    <div class="ri" data-v="models">⚿</div>
+    <div class="sp"></div>
+    <div class="ri" data-v="gear">⚙</div>
+  </div>
+
+  <div class="top">
+    <div class="brand"><b>未解之谜</b><span>UNSOLVED · WORLD AI</span></div>
+    <div class="pill"><i class="dot"></i>内核在线</div>
+    <div class="pill">完全权限</div>
+    <div class="right">
+      <span id="topModels">模型 –</span><span id="topRuns">派活 –</span><span id="topMem">记忆 –</span>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="card" data-go="chat">
+      <div class="ch"><div class="ci">◍</div><div><div class="ct">主 AI</div><div class="cs">ORCHESTRATOR</div></div>
+        <div class="cn" id="nRuns">–</div></div>
+      <div class="cd">一句话交出去，它自己拆解、派活、并行执行、验收交付。</div>
+      <div class="cb"><span class="tag">拆解</span><span class="tag">并行</span><span class="tag">自检</span><span class="tag">交付</span></div>
+    </div>
+
+    <div class="card" data-go="mem">
+      <div class="ch"><div class="ci v">◐</div><div><div class="ct">个体 AI</div><div class="cs">INDIVIDUAL MEMORY</div></div>
+        <div class="cn" id="nRules">–</div></div>
+      <div class="cd">你的画像、规矩、教训常驻；每 60 秒同步进系统提示。</div>
+      <div class="cb"><span class="tag" id="tSrc">原话 –</span><span class="tag" id="tRules">规则 –</span><span class="tag" id="tLess">教训 –</span></div>
+    </div>
+
+    <div class="card" data-go="world">
+      <div class="ch"><div class="ci p">◈</div><div><div class="ct">世界 AI</div><div class="cs">RETRIEVAL &amp; TOOLS</div></div>
+        <div class="cn" id="nModels">–</div></div>
+      <div class="cd">外网、国内、GitHub、本地 RAG 四路检索，模型池实时可调。</div>
+      <div class="cb"><span class="tag">Web</span><span class="tag">国内</span><span class="tag">GitHub</span><span class="tag">RAG</span></div>
+    </div>
+
+    <div class="card" data-go="papers">
+      <div class="ch"><div class="ci v">◎</div><div><div class="ct">论文雷达</div><div class="cs">PAPER RADAR</div></div>
+        <div class="cn" id="nPapers">–</div></div>
+      <div class="cd">arXiv 前沿架构每日扫描，抽取可落地的机制。</div>
+      <div class="cb"><span class="tag">arXiv</span><span class="tag">架构抽取</span></div>
+    </div>
+
+    <div class="card" data-go="rsi">
+      <div class="ch"><div class="ci">♻</div><div><div class="ct">自进化</div><div class="cs">RSI LOOP</div></div>
+        <div class="cn" id="nLoops">–</div></div>
+      <div class="cd">自评 → 改自己 → 校验 → 不合格回滚。每 30 分钟一轮。</div>
+      <div class="cb"><span class="tag" id="tRsi">版本 –</span><span class="tag">可回滚</span></div>
+    </div>
+
+    <div class="card" data-go="models">
+      <div class="ch"><div class="ci p">⚿</div><div><div class="ct">密钥 / 模型</div><div class="cs">MODELS &amp; KEYS</div></div>
+        <div class="cn" id="nKeys">–</div></div>
+      <div class="cd">中转站模型池，含图像与视频模型；已审计真假。</div>
+      <div class="cb"><span class="tag">文本</span><span class="tag">图像</span><span class="tag">视频</span></div>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="box">
+      <div class="row">
+        <input id="q" placeholder="对世界 AI 说你要的效果…（Enter 发送）">
+        <button class="act" id="send">↑</button>
+      </div>
+      <div class="hint">
+        <span data-p="帮我做一个产品发布页，深色科技风">做发布页</span>
+        <span data-p="在我知识库里检索：主 AI 调度方案">查知识库</span>
+        <span data-p="扫描最新 arXiv 架构论文并总结">扫论文</span>
+        <span data-p="跑一次自进化，看看改了什么">跑自进化</span>
+        <span data-p="把记忆里的规矩列出来">看规矩</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="out" id="out"></div>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const API = '';
+
+/* ===== 星尘 ===== */
+(function stars() {
+  const cv = $('stars'); const ctx = cv.getContext('2d');
+  let w, h, pts = [];
+  function resize() {
+    w = cv.width = innerWidth * devicePixelRatio;
+    h = cv.height = innerHeight * devicePixelRatio;
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    pts = Array.from({ length: 140 }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: (Math.random() * 1.5 + .3) * devicePixelRatio,
+      s: (Math.random() * .18 + .04) * devicePixelRatio,
+      a: Math.random() * .6 + .2,
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  let mx = 0, my = 0;
+  addEventListener('mousemove', (e) => { mx = (e.clientX / innerWidth - .5); my = (e.clientY / innerHeight - .5); });
+  function loop() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      p.y -= p.s; if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(190,225,255,${p.a})`;
+      ctx.arc(p.x + mx * 26 * devicePixelRatio, p.y + my * 18 * devicePixelRatio, p.r, 0, 6.283);
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ===== 人像视差 ===== */
+const heroImg = $('heroImg');
+addEventListener('mousemove', (e) => {
+  const dx = (e.clientX / innerWidth - .5), dy = (e.clientY / innerHeight - .5);
+  heroImg.style.transform = `translate3d(${(-dx * 22).toFixed(1)}px,${(-dy * 14).toFixed(1)}px,0) scale(1.06)`;
+});
+
+/* ===== 卡片光斑跟随 ===== */
+document.querySelectorAll('.card').forEach((card) => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
+/* ===== 数据 ===== */
+const api = (r) => fetch(API + r).then((x) => x.json()).catch(() => ({}));
+async function loadStats() {
+  const [mem, papers, state, keys, rsi] = await Promise.all([
+    api('/api/memory'), api('/api/papers'), api('/api/state'), api('/api/relay/keys'), api('/api/rsi/status'),
+  ]);
+  const s = (mem.memory || {}).stats || {};
+  const models = new Set(); (keys.keys || []).forEach((k) => (k.models || []).forEach((m) => models.add(m)));
+  const runs = (state.runs || []).length;
+  const pp = (papers.papers || []).length;
+  const loops = (rsi.loops || []).length;
+
+  $('nRuns').textContent = runs;
+  $('nRules').textContent = s.rules || 0;
+  $('nModels').textContent = models.size;
+  $('nPapers').textContent = pp;
+  $('nLoops').textContent = loops;
+  $('nKeys').textContent = (keys.keys || []).length;
+  $('tSrc').textContent = '原话 ' + (s.sourceMessages || 0);
+  $('tRules').textContent = '规则 ' + (s.rules || 0);
+  $('tLess').textContent = '教训 ' + (s.lessons || 0);
+  $('tRsi').textContent = '版本 v' + ((rsi.params || {}).version || '-');
+  $('topModels').textContent = '模型 ' + models.size;
+  $('topRuns').textContent = '派活 ' + runs;
+  $('topMem').textContent = '记忆 ' + (s.rules || 0);
+}
+loadStats(); setInterval(loadStats, 15000);
+
+/* ===== 卡片点击 ===== */
+const PRESET = {
+  chat: '用一句话说明你能替我做哪些事，然后等我的活。',
+  mem: '把我的记忆读出来：画像、必须做到、明确不许、教训。',
+  world: '现在做一次四路检索演示：外网、国内、GitHub、本地知识库，各给一条结果。',
+  papers: '扫描最新 arXiv，挑 3 篇和我们架构相关的，说清能用到哪。',
+  rsi: '跑一次自进化，告诉我这一轮改了什么，成功率多少。',
+  models: '列出中转站当前可用的模型池，按文本/图像/视频分组。',
+};
+document.querySelectorAll('.card').forEach((c) => c.addEventListener('click', () => {
+  $('q').value = PRESET[c.dataset.go] || '';
+  $('q').focus();
+}));
+document.querySelectorAll('.hint span').forEach((s) => s.addEventListener('click', () => {
+  $('q').value = s.dataset.p; $('q').focus();
+}));
+document.querySelectorAll('.ri').forEach((r) => r.addEventListener('click', () => {
+  document.querySelectorAll('.ri').forEach((x) => x.classList.remove('on'));
+  r.classList.add('on');
+}));
+
+/* ===== 发送 ===== */
+const out = $('out');
+let busy = false;
+async function send() {
+  const text = $('q').value.trim();
+  if (!text || busy) return;
+  busy = true; $('send').disabled = true;
+  out.classList.add('on');
+  out.textContent = '主 AI 已接手…\n';
+  try {
+    const res = await fetch(API + '/api/agent/run', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ instruction: text, mode: 'orchestrate' }),
+    });
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = '';
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split('\n'); buf = lines.pop();
+      for (const l of lines) {
+        if (!l.startsWith('data:')) continue;
+        let ev; try { ev = JSON.parse(l.slice(5).trim()); } catch { continue; }
+        if (ev.type === 'final') out.textContent = ev.text || '';
+        else if (ev.type === 'layer') out.textContent += `\n【${ev.layer}】${ev.detail}`;
+        else if (ev.type === 'worker_tool') out.textContent += `\n  · 工具 ${ev.name}`;
+        else if (ev.type === 'evidence') out.textContent += `\n  证据：工具 ${(ev.tools || []).join('，') || '无'} · 文件 ${(ev.files || []).join('，') || '无'}`;
+        else if (ev.type === 'error') out.textContent += `\n! ${ev.message}`;
+        out.scrollTop = out.scrollHeight;
+      }
+    }
+  } catch (e) {
+    out.textContent += '\n中断：' + e.message;
+  }
+  busy = false; $('send').disabled = false;
+  loadStats();
+}
+$('send').onclick = send;
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+</script>
+</body>
+</html>
