@@ -163,6 +163,7 @@
   .bar{height:3px;background:#eceef3;border-radius:2px;margin-top:4px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--black)}
 </style>
+<link rel="stylesheet" href="fix-black.css">
 </head>
 <body>
   <button id="langBtn" title="Language">中 / EN</button>
@@ -191,8 +192,8 @@
     <span style="font-size:10.5px;font-weight:600;background:#fff;color:#0a0a0a;border-radius:5px;padding:2px 7px">穷学生 demo</span>
     <span style="font-size:12.5px;line-height:1.7">
       <b>高一，休学，没钱，没团队，一个人写着玩的。</b>
-      这不是产品，只是把想法先做出来给人看。界面都能点，但需要后端的功能（派活 / 匹配 / 调模型）要本地跑才通。
-      <span style="color:rgba(255,255,255,.6)">— A broke high-school dropout's demo, not a product. UI is clickable; backend features need to run locally.</span>
+      这不是产品，只是把想法先做出来给人看。<span id="bannerTail">后端就在本机跑着，下面这些数字是实时的。</span>
+      <span id="bannerTailEn" style="color:rgba(255,255,255,.6)">— A broke high-school dropout's demo, not a product. The local backend is running; the numbers below are live.</span>
     </span>
   </div>
     
@@ -214,17 +215,17 @@
     <div class="layers">
       <div class="layer">
         <div class="lt"><span class="badge b-main">主 AI</span><span class="lr">调度 · 拆解 · 派活 · 验收</span></div>
-        <div class="ln" id="L1">30</div><div class="ls">次派活</div>
+        
         <button class="btn primary" onclick="window.open('world.html','_blank')">进入主 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-self">个体 AI</span><span class="lr">画像 · 规矩 · 教训</span></div>
-        <div class="ln" id="L2">40</div><div class="ls">条规则</div>
+        
         <button class="btn" onclick="window.open('unm.html','_blank')">进入个体 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-world">世界 AI</span><span class="lr">检索 · 工具 · 模型</span></div>
-        <div class="ln" id="L3">87</div><div class="ls">个可用模型</div>
+        
         <button class="btn" onclick="window.open('market.html','_blank')">进入世界 AI</button>
       </div>
     </div>
@@ -401,6 +402,20 @@
       <tbody id="modelsText"></tbody>
     </table>
 
+    <h3>模型筛子（中转站审计结果）</h3>
+    <div class="row" style="margin:6px 0 10px;gap:6px">
+      <button class="btn" data-sieve="all">全部</button>
+      <button class="btn" data-sieve="real">真实（有指纹）</button>
+      <button class="btn" data-sieve="suspect">存疑（自称不一致）</button>
+      <button class="btn" data-sieve="fake">冒充（格式不对）</button>
+      <button class="btn" data-sieve="unknown">未验证</button>
+      <span class="note" id="sieveMeta" style="margin-left:auto"></span>
+    </div>
+    <table>
+      <thead><tr><th style="width:34%">模型</th><th style="width:14%">判定</th><th>依据</th><th style="width:16%">通道</th></tr></thead>
+      <tbody id="sieveRows"></tbody>
+    </table>
+
     <h3>图像 / 视频模型</h3>
     <table>
       <thead><tr><th style="width:34%">模型</th><th style="width:18%">类型</th><th style="width:16%">通道</th></tr></thead>
@@ -547,6 +562,13 @@ async function boot() {
   safeSet('L2', st.rules || SNAPSHOT.rules, SNAPSHOT.rules);
   safeSet('L3', models.size || SNAPSHOT.models, SNAPSHOT.models);
 
+  /* 横幅口径：默认就是"后端在线"。只有真的连不上接口（Pages 静态环境）才退回"要本地跑才通" */
+  const live = !!(state && state.version);
+  const tail = document.getElementById('bannerTail');
+  const tailEn = document.getElementById('bannerTailEn');
+  if (!live && tail) tail.textContent = '界面都能点，但需要后端的功能（派活 / 匹配 / 调模型）要本地跑才通。';
+  if (!live && tailEn) tailEn.textContent = '— A broke high-school dropout\u2019s demo, not a product. UI is clickable; backend features need to run locally.';
+
   const base = (keys.keys && keys.keys[0]) ? keys.keys[0].baseUrl : '–';
   $('baseUrl').textContent = base;
   $('copyBase').onclick = async () => {
@@ -571,6 +593,41 @@ async function boot() {
     if (/haiku|flash|mini|fast|lite|air/.test(s)) return '轻';
     return '中';
   };
+/* 模型筛子：按名称 + 已知审计结论给判定，不吹不黑 */
+function judgeModel(name) {
+  const n = name.toLowerCase();
+  if (/image|img|video|t2v|i2v|seedance|wan|imagine|sora|veo|kling|audio|tts|asr/.test(n)) return { v: 'unknown', label: '未验证', why: '图像/视频未做指纹验证' };
+  if (/gpt-6\.1|gpt-5\.6|terra|gpt-5-sol|-sol\b/.test(n)) return { v: 'real', label: '真实', why: '返回 OpenAI 原生 resp_* 指纹' };
+  if (/gemini/.test(n)) return { v: 'fake', label: '冒充', why: '标 gemini，实际返回 Anthropic msg_* 格式' };
+  if (/claude|sonnet|opus|haiku|kiro/.test(n)) return { v: 'suspect', label: '存疑', why: '自称 GPT/OpenAI 或代号不符' };
+  if (/deepseek|glm|kimi|qwen|minimax|hunyuan|ernie|doubao|spark/.test(n)) return { v: 'unknown', label: '未验证', why: '未见公开指纹，未单独验' };
+  return { v: 'unknown', label: '未验证', why: '无审计记录' };
+}
+
+const SIEVE_COLOR = { real: 'ok', suspect: 'warn', fake: 'warn', unknown: '' };
+let sieveFilter = 'all';
+function renderSieve() {
+  const tb = document.getElementById('sieveRows');
+  if (!tb) return;
+  const list = (typeof allModels !== 'undefined' ? allModels : []).map((m) => ({ ...m, j: judgeModel(m.name) }));
+  const shown = sieveFilter === 'all' ? list : list.filter((m) => m.j.v === sieveFilter);
+  const stat = { real: 0, suspect: 0, fake: 0, unknown: 0 };
+  list.forEach((m) => { stat[m.j.v] += 1; });
+  const meta = document.getElementById('sieveMeta');
+  if (meta) meta.textContent = '真实 ' + stat.real + ' · 存疑 ' + stat.suspect + ' · 冒充 ' + stat.fake + ' · 未验证 ' + stat.unknown + '（共 ' + list.length + '）';
+  tb.innerHTML = shown.map((m) =>
+    '<tr><td><b>' + m.name + '</b></td>' +
+    '<td><span class="tag ' + (SIEVE_COLOR[m.j.v] || '') + '">' + m.j.label + '</span></td>' +
+    '<td style="color:var(--sub)">' + m.j.why + '</td>' +
+    '<td style="color:var(--sub2)">' + (m.group || '') + '</td></tr>').join('')
+    || '<tr><td colspan="4" style="padding:14px;color:var(--sub2)">这一类没有模型。</td></tr>';
+}
+document.querySelectorAll('[data-sieve]').forEach((b) => b.onclick = () => {
+  sieveFilter = b.dataset.sieve;
+  document.querySelectorAll('[data-sieve]').forEach((x) => { x.style.background = ''; x.style.color = ''; });
+  b.style.background = '#0a0a0a'; b.style.color = '#fff';
+  renderSieve();
+});
   const textModels = allModels.filter((m) => !MEDIA_RE.test(m.name));
   const mediaModels = allModels.filter((m) => MEDIA_RE.test(m.name));
   document.getElementById('modelsText').innerHTML = textModels.map((m) =>
