@@ -131,3 +131,36 @@ git -C $dst -c http.proxy=http://127.0.0.1:7890 -c https.proxy=http://127.0.0.1:
 用户在对话里贴过两个 GitHub token（`github_pat_…` 和 `gho_…`），**都已暴露**。请提醒他去
 `https://github.com/settings/tokens` 删掉并重新生成，新 token 不要再贴在聊天里。
 仓库本身已扫描：无 key、无 `.env`、无中转站地址。
+
+---
+
+## 9. 更新（2026-12-11 20:50 · 由 next-ai 执行后回写）
+
+### 已完成的增量
+
+1. **平台常驻 + 自愈**
+   `C:\Users\YOGA\AppData\Local\Programs\CreatorPlatform\rununm.cmd`
+   `rununm.cmd keep` 守护（退出 5 秒自动重开）｜`rununm.cmd stop` 停止
+   实测：杀掉 node → 2 秒内自动重开，接口仍 200。
+
+2. **七条垃圾闸门已接进执行链路**（不再只是接口返回规则）
+   - `gateOutput(text, meta)` → `{pass, junk, reasons[], hits[], rules[]}`
+   - 接入 5 处：定义 / OpenAI final / Anthropic final / orchestrate emit 拦 final / `POST /api/gate`
+   - `runs.json` 每条新增 `junk` 与 `gate` 字段（只加字段，结构不变）
+   - 备份：`server.js.bak-20261211-204029`
+   - 实测：正常放行 / 空文本拦 / 拒答话术拦 / 复读100% / 只宣告无产物 / 截断 / 重复100% / JSON 解析失败 —— 7/7 命中
+
+3. **静态页数字兜底**
+   GitHub Pages 连不上接口时不再显示 0，页面内写死快照：87 / 30 / 185 / 40 / 443 / 12 / 9。
+
+### 还没做（按优先级）
+
+1. 结果自动判定：可执行断言（文件存在 + 关键字符串 / 命令退出码 / JSON schema）
+2. 成本结算：先校准中转站隐藏注入（一句 ping 计 1894–4387 token），再算钱
+3. 20 条任务 × 2 档策略 × 3 次 = 120 次运行 → 通过率 / 成本 / 耗时
+4. `index.html` 仍未引用 `fix-black.css`；主次按钮层级口径未定，改前先问用户
+5. 中英切换是词典替换（约 120 条），EN 模式下未收录正文仍是中文
+
+### 并行改动提醒
+
+有多个 AI 同时改过 `public/index.html`（路径相对化、快照数字）。**改这个文件前先 `Get-Item` 看修改时间，避免覆盖别人的改动。**
