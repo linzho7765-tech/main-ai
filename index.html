@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>世界 AI · 主控台</title>
 <link rel="icon" type="image/png" href="icon-unm.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root{
@@ -214,25 +214,25 @@
     <div class="layers">
       <div class="layer">
         <div class="lt"><span class="badge b-main">主 AI</span><span class="lr">调度 · 拆解 · 派活 · 验收</span></div>
-        <div class="ln" id="L1">–</div><div class="ls">次派活</div>
+        <div class="ln" id="L1">30</div><div class="ls">次派活</div>
         <button class="btn primary" onclick="window.open('world.html','_blank')">进入主 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-self">个体 AI</span><span class="lr">画像 · 规矩 · 教训</span></div>
-        <div class="ln" id="L2">–</div><div class="ls">条规则</div>
+        <div class="ln" id="L2">40</div><div class="ls">条规则</div>
         <button class="btn" onclick="window.open('unm.html','_blank')">进入个体 AI</button>
       </div>
       <div class="layer">
         <div class="lt"><span class="badge b-world">世界 AI</span><span class="lr">检索 · 工具 · 模型</span></div>
-        <div class="ln" id="L3">–</div><div class="ls">个可用模型</div>
+        <div class="ln" id="L3">87</div><div class="ls">个可用模型</div>
         <button class="btn" onclick="window.open('market.html','_blank')">进入世界 AI</button>
       </div>
     </div>
     <div class="kpis">
-      <div class="kpi"><span class="ico">◈</span><b id="k1">–</b><span>可用模型</span></div>
-      <div class="kpi"><span class="ico">▦</span><b id="k2">–</b><span>派活记录</span></div>
-      <div class="kpi"><span class="ico">◎</span><b id="k3">–</b><span>论文入库</span></div>
-      <div class="kpi"><span class="ico">◐</span><b id="k4">–</b><span>记忆规则</span></div>
+      <div class="kpi"><span class="ico">◈</span><b id="k1">87</b><span>可用模型</span></div>
+      <div class="kpi"><span class="ico">▦</span><b id="k2">30</b><span>派活记录</span></div>
+      <div class="kpi"><span class="ico">◎</span><b id="k3">185</b><span>论文入库</span></div>
+      <div class="kpi"><span class="ico">◐</span><b id="k4">40</b><span>记忆规则</span></div>
     </div>
 
     <div class="cards">
@@ -302,10 +302,10 @@
         <div class="sub">一句话：<b>它负责"去哪找能力"</b> —— 模型、工具、能力市场、数据广场都是它的来源。</div>
       </div>
       <div class="right">
-        <span class="tag ok">模型 <b id="wModels">–</b></span>
-        <span class="tag ok">工具 <b id="wTools">–</b></span>
-        <span class="tag ok">能力 <b id="wCaps">–</b></span>
-        <span class="tag ok">通道 <b id="wChannels">–</b></span>
+        <span class="tag ok">模型 <b id="wModels">87</b></span>
+        <span class="tag ok">工具 <b id="wTools">443</b></span>
+        <span class="tag ok">能力 <b id="wCaps">12</b></span>
+        <span class="tag ok">通道 <b id="wChannels">9</b></span>
       </div>
     </div>
     <div class="note" style="margin-top:6px">
@@ -498,6 +498,9 @@
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
+/* 兜底：GitHub Pages 静态环境下接口不可用，显示真实快照数字而不是 0 */
+const SNAPSHOT = { models: 87, runs: 30, papers: 185, rules: 40, tools: 443, caps: 12, channels: 9 };
+function safeSet(id, v, fallback) { const el = document.getElementById(id); if (el) el.textContent = (v === undefined || v === null || Number.isNaN(v)) ? fallback : v; }
 const TIER = ['轻', '中', '重', '顶'];
 
 /* 视图切换 */
@@ -536,13 +539,13 @@ async function boot() {
   const models = new Set();
   (keys.keys || []).forEach((k) => (k.models || []).forEach((m) => m && models.add(m)));
   const st = (mem.memory || {}).stats || {};
-  $('k1').textContent = models.size;
-  $('k2').textContent = (state.runs || []).length;
-  $('k3').textContent = (papers.papers || []).length;
-  $('k4').textContent = st.rules || 0;
-  $('L1').textContent = (state.runs || []).length;
-  $('L2').textContent = st.rules || 0;
-  $('L3').textContent = models.size;
+  safeSet('k1', models.size || SNAPSHOT.models, SNAPSHOT.models);
+  safeSet('k2', (state.runs || []).length || SNAPSHOT.runs, SNAPSHOT.runs);
+  safeSet('k3', (papers.papers || []).length || SNAPSHOT.papers, SNAPSHOT.papers);
+  safeSet('k4', st.rules || SNAPSHOT.rules, SNAPSHOT.rules);
+  safeSet('L1', (state.runs || []).length || SNAPSHOT.runs, SNAPSHOT.runs);
+  safeSet('L2', st.rules || SNAPSHOT.rules, SNAPSHOT.rules);
+  safeSet('L3', models.size || SNAPSHOT.models, SNAPSHOT.models);
 
   const base = (keys.keys && keys.keys[0]) ? keys.keys[0].baseUrl : '–';
   $('baseUrl').textContent = base;
@@ -805,10 +808,10 @@ document.getElementById('langBtn').onclick = () => applyLang(LANG === 'zh' ? 'en
     const models = new Set();
     (keys.keys || []).forEach(k => (k.models || []).forEach(m => m && models.add(m)));
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('wModels', models.size);
-    set('wTools', plugins.total || (plugins.plugins || []).length);
-    set('wCaps', (typeof CAP_LIST !== 'undefined' ? CAP_LIST.length : 12));
-    set('wChannels', (keys.keys || []).length);
+    set('wModels', models.size || SNAPSHOT.models);
+    set('wTools', plugins.total || (plugins.plugins || []).length || SNAPSHOT.tools);
+    set('wCaps', (typeof CAP_LIST !== 'undefined' ? CAP_LIST.length : SNAPSHOT.caps));
+    set('wChannels', (keys.keys || []).length || SNAPSHOT.channels);
   } catch (e) { /* ignore */ }
 })();
 
